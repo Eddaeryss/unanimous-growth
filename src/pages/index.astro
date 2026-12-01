@@ -93,7 +93,21 @@ import ServiceIcon from '../components/ServiceIcon.astro';
             </div>
             
             <div class="huge-logo gsap-section">
-                <div class="logo-mask" role="img" aria-label="Unanimous Growth"></div>
+                <div class="logo-stack">
+                    <div class="logo-mask" role="img" aria-label="Unanimous Growth"></div>
+
+                    <!-- Versículo: debajo de "growth", ligeramente a la derecha -->
+                    <figure class="verse">
+                        <blockquote>
+                            <p>«Por tanto, si hay alguna consolación en Cristo, si algún consuelo de amor, si alguna comunión del Espíritu, si algún afecto entrañable, si alguna misericordia, completad mi gozo, sintiendo lo mismo, teniendo el mismo amor, <span class="fx-gradient-text verse-key">unánimes</span>, sintiendo una misma cosa.»</p>
+                        </blockquote>
+                        <figcaption>
+                            <svg class="verse-star" viewBox="0 0 100 100" width="12" height="12" aria-hidden="true"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="url(#star-grad)"/></svg>
+                            <cite>Filipenses 2:1-2</cite>
+                            <span class="verse-version">RVR1960</span>
+                        </figcaption>
+                    </figure>
+                </div>
             </div>
         </div>
 
@@ -469,6 +483,49 @@ import ServiceIcon from '../components/ServiceIcon.astro';
     .text-script-large { font-family: var(--font-script); font-size: 1.6em; font-weight: 400; margin-left: 10px; }
     .subtitle-large { font-family: var(--font-serif); font-size: clamp(1.2rem, 1.5vw, 1.4rem); line-height: 1.5; max-width: 900px; margin: 0 auto; font-weight: 400; }
     .huge-logo { width: 100%; display: flex; justify-content: center; }
+
+    /* Logo + versículo: el versículo se alinea al borde derecho de "growth" y sobresale un poco */
+    .logo-stack { display: flex; flex-direction: column; align-items: flex-end; width: min(560px, 80vw); }
+    .verse {
+        position: relative;
+        margin: 1.6rem -8% 0 0;
+        max-width: 430px;
+        padding: 0.2rem 0 0.2rem 1.3rem;
+        text-align: left;
+    }
+    /* Línea vertical con degradado violeta → azul */
+    .verse::before {
+        content: '';
+        position: absolute; left: 0; top: 0.35rem; bottom: 0.35rem;
+        width: 2px; border-radius: 2px;
+        background: linear-gradient(180deg, #8F74FF, #3D7BFF 60%, rgba(192, 77, 255, 0));
+        box-shadow: 0 0 12px rgba(124, 92, 255, 0.6);
+    }
+    .verse blockquote { margin: 0; }
+    .verse p {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+        line-height: 1.65;
+        color: rgba(250, 249, 245, 0.78);
+    }
+    .verse-key { font-style: italic; font-weight: 700; }
+    .verse figcaption {
+        display: flex; align-items: center; gap: 0.5rem;
+        margin-top: 0.8rem;
+        font-family: var(--font-sans);
+        font-size: 0.74rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+        color: #A898FF;
+    }
+    .verse cite { font-style: normal; }
+    .verse-version {
+        padding: 0.1rem 0.45rem; border-radius: 999px;
+        font-size: 0.62rem; letter-spacing: 0.08em;
+        color: rgba(250, 249, 245, 0.6);
+        border: 1px solid rgba(143, 116, 255, 0.35);
+    }
+    .verse-star { filter: drop-shadow(0 0 6px rgba(124, 92, 255, 0.8)); }
     /* Logo como máscara de luminancia: lo blanco del JPG se ve, lo negro desaparece.
        Recortado al área del logotipo (x 245–1050, y 530–835 de 1280×1280). */
     .logo-mask {
@@ -594,6 +651,11 @@ import ServiceIcon from '../components/ServiceIcon.astro';
     @media (max-width: 900px) {
         .fullscreen-section { height: auto; min-height: 100vh; padding-bottom: 80px; }
 
+        /* Versículo: sin sobresalir del borde en pantallas chicas */
+        .logo-stack { width: min(560px, 100%); }
+        .verse { margin: 1.4rem 0 0 auto; max-width: 92%; }
+        .verse p { font-size: 0.95rem; }
+
         /* Hero stacks vertically */
         .hero-section {
             flex-direction: column;
@@ -615,7 +677,10 @@ import ServiceIcon from '../components/ServiceIcon.astro';
     @media (min-width: 601px) and (max-width: 900px) {
         .services-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; max-width: 680px; }
         .service-featured { padding: 1.8rem 2rem; }
+    }
 
+    /* ── Celular y tablet (≤ 900px): textos y decoraciones ── */
+    @media (max-width: 900px) {
         /* Text sections */
         .content-wrapper { padding: 0 1.5rem; }
         .body-large      { font-size: 1rem; }
