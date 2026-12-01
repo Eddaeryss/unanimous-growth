@@ -1,0 +1,32 @@
+# Unanimous Growth — www.ungrowth.org
+# Permitimos a buscadores y a asistentes de IA leer el sitio completo.
+
+User-agent: *
+Allow: /
+
+# Asistentes de IA (se listan explícitamente para dejar clara la autorización)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.ungrowth.org/sitemap.xml

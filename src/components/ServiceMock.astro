@@ -1,0 +1,352 @@
+---
+/**
+ * ServiceMock.astro — "Pantallas de ejemplo" de cada servicio (tarjeta de vidrio).
+ * Se usa en /servicios y en cada página /servicios/[slug].
+ * Las animaciones internas arrancan cuando el contenedor padre recibe la clase .active.
+ */
+import CobrosIcon from './CobrosIcon.astro';
+export interface Props { name: 'web' | 'ia' | 'marketing' | 'ads' | 'branding' | 'cobros'; }
+const { name } = Astro.props;
+---
+
+{name === 'web' && (
+    <div class="mock-float"><div class="ui-mock fx-spotlight fx-tilt">
+                        <div class="mock-head">
+                            <span class="mock-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                            <div><div class="mock-title">tunegocio.com</div><div class="mock-sub">Sitio publicado · ejemplo</div></div>
+                            <span class="mock-live">● Online</span>
+                        </div>
+                        <div class="browser">
+                            <div class="browser-bar"><i></i><i></i><i></i><span>https://tunegocio.com</span></div>
+                            <div class="browser-hero">
+                                <div class="sk sk-title"></div>
+                                <div class="sk sk-line"></div>
+                                <div class="sk sk-btn"></div>
+                            </div>
+                            <div class="browser-cards"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="mock-stats">
+                            <div class="score" style="--v:98"><b>98</b><span>Velocidad</span></div>
+                            <div class="score" style="--v:100"><b>100</b><span>SEO</span></div>
+                            <div class="score" style="--v:96"><b>96</b><span>Móvil</span></div>
+                        </div>
+                    </div></div>
+)}
+
+{name === 'ia' && (
+    <div class="mock-float"><div class="ui-mock fx-spotlight fx-tilt">
+                        <div class="mock-head">
+                            <span class="mock-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.2"/><circle cx="15" cy="14" r="1.2"/></svg></span>
+                            <div><div class="mock-title">Asistente IA</div><div class="mock-sub">WhatsApp · ejemplo</div></div>
+                            <span class="mock-live">● Activo 24/7</span>
+                        </div>
+                        <div class="chat">
+                            <div class="msg in">Hola, ¿tienen disponibilidad mañana?<time>23:41</time></div>
+                            <div class="msg out">¡Hola! Sí 😊 Tengo 10:00 y 16:30. ¿Cuál te aparto?<time>23:41</time></div>
+                            <div class="msg in">La de las 10 porfa<time>23:42</time></div>
+                            <div class="msg out">Listo ✅ Quedaste agendado mañana a las 10:00.<time>23:42</time></div>
+                            <div class="typing"><i></i><i></i><i></i></div>
+                        </div>
+                        <div class="mock-stats">
+                            <div class="mock-stat"><span>Respuesta</span><strong>2 s</strong></div>
+                            <div class="mock-stat"><span>Citas hoy</span><strong class="up">14</strong></div>
+                            <div class="mock-stat"><span>Ahorro</span><strong>6 h/día</strong></div>
+                        </div>
+                    </div></div>
+)}
+
+{name === 'marketing' && (
+    <div class="mock-float"><div class="ui-mock fx-spotlight fx-tilt">
+                        <div class="mock-head">
+                            <span class="mock-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></span>
+                            <div><div class="mock-title">Crecimiento en redes</div><div class="mock-sub">Últimos 30 días · ejemplo</div></div>
+                            <span class="mock-live">▲ 38%</span>
+                        </div>
+                        <div class="mock-stats">
+                            <div class="mock-stat"><span>Seguidores</span><strong class="up">12.4k</strong></div>
+                            <div class="mock-stat"><span>Alcance</span><strong>86k</strong></div>
+                            <div class="mock-stat"><span>Interacción</span><strong>6.2%</strong></div>
+                        </div>
+                        <svg class="line-chart" viewBox="0 0 300 90" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="mk-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C5CFF" stop-opacity="0.55"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/></linearGradient>
+                                <linearGradient id="mk-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F74FF"/><stop offset="0.6" stop-color="#3D7BFF"/><stop offset="1" stop-color="#C04DFF"/></linearGradient>
+                            </defs>
+                            <path d="M0 78 C30 74 45 66 70 64 S110 58 135 50 S175 46 200 34 S250 22 300 8 L300 90 L0 90 Z" fill="url(#mk-fill)"/>
+                            <path class="draw" d="M0 78 C30 74 45 66 70 64 S110 58 135 50 S175 46 200 34 S250 22 300 8" fill="none" stroke="url(#mk-line)" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <div class="posts">
+                            <span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span><span class="p5"></span>
+                        </div>
+                        <div class="mock-foot">5 publicaciones programadas esta semana</div>
+                    </div></div>
+)}
+
+{name === 'ads' && (
+    <div class="mock-float"><div class="ui-mock fx-spotlight fx-tilt">
+                        <div class="mock-head">
+                            <span class="mock-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+                            <div><div class="mock-title">Campaña de ventas</div><div class="mock-sub">Meta Ads · ejemplo</div></div>
+                            <span class="mock-live">● Activa</span>
+                        </div>
+                        <div class="mock-stats">
+                            <div class="mock-stat"><span>Inversión</span><strong>$5,000</strong></div>
+                            <div class="mock-stat"><span>Ventas</span><strong class="up">$21,000</strong></div>
+                            <div class="mock-stat"><span>Retorno</span><strong>4.2x</strong></div>
+                        </div>
+                        <div class="funnel">
+                            <div class="funnel-row" style="--w:100%"><span>Impresiones</span><b>120k</b></div>
+                            <div class="funnel-row" style="--w:72%"><span>Clics</span><b>3,400</b></div>
+                            <div class="funnel-row" style="--w:46%"><span>Prospectos</span><b>260</b></div>
+                            <div class="funnel-row" style="--w:26%"><span>Ventas</span><b>48</b></div>
+                        </div>
+                    </div></div>
+)}
+
+{name === 'branding' && (
+    <div class="mock-float"><div class="ui-mock fx-spotlight fx-tilt">
+                        <div class="mock-head">
+                            <span class="mock-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg></span>
+                            <div><div class="mock-title">Kit de marca</div><div class="mock-sub">Identidad visual · ejemplo</div></div>
+                            <span class="mock-live">v1.0</span>
+                        </div>
+                        <div class="brand-logo">
+                            <span class="brand-mark">M</span>
+                            <div><div class="brand-name">Tu Marca</div><div class="brand-tag">Logotipo principal</div></div>
+                        </div>
+                        <div class="swatches">
+                            <div style="--c:#0D0D12"><span>#0D0D12</span></div>
+                            <div style="--c:#7C5CFF"><span>#7C5CFF</span></div>
+                            <div style="--c:#3D7BFF"><span>#3D7BFF</span></div>
+                            <div style="--c:#C04DFF"><span>#C04DFF</span></div>
+                            <div style="--c:#FAF9F5"><span>#FAF9F5</span></div>
+                        </div>
+                        <div class="type-rows">
+                            <div><span class="type-serif">Aa</span><b>Títulos</b><em>Playfair Display</em></div>
+                            <div><span class="type-sans">Aa</span><b>Textos</b><em>Inter</em></div>
+                        </div>
+                    </div></div>
+)}
+
+{name === 'cobros' && (
+    <div class="mock-float"><div class="ui-mock fx-spotlight fx-tilt">
+                        <div class="mock-head">
+                            <CobrosIcon size={40} />
+                            <div><div class="mock-title">Caja Digital</div><div class="mock-sub">Corte de hoy · ejemplo</div></div>
+                            <span class="mock-live">● En vivo</span>
+                        </div>
+                        <div class="mock-stats">
+                            <div class="mock-stat"><span>Entradas</span><strong class="up">$8,450</strong></div>
+                            <div class="mock-stat"><span>Salidas</span><strong class="down">$2,130</strong></div>
+                            <div class="mock-stat"><span>Saldo</span><strong>$6,320</strong></div>
+                        </div>
+                        <div class="bars">
+                            <i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:80%"></i><i style="--h:60%"></i><i style="--h:92%"></i><i style="--h:74%"></i>
+                        </div>
+                        <ul class="mock-list">
+                            <li><span class="dot in"></span>Venta con terminal<b class="up">+$620</b></li>
+                            <li><span class="dot in"></span>Pago con QR<b class="up">+$340</b></li>
+                            <li><span class="dot out"></span>Pago a proveedor<b class="down">−$1,200</b></li>
+                        </ul>
+                    </div></div>
+)}
+
+<style>
+    /* ══════════════════════════════════════════════════════════════
+       MOCKUPS DE SERVICIO — mismo lenguaje visual para los 6 servicios:
+       tarjeta de vidrio + borde violeta + cabecera + métricas + detalle.
+       Las animaciones internas arrancan cuando el bloque entra en pantalla.
+       ══════════════════════════════════════════════════════════════ */
+    .mock-float { width: 100%; max-width: 400px; animation: floatIcon 7s ease-in-out infinite; }
+    .ui-mock {
+        width: 100%;
+        padding: 1.4rem;
+        border-radius: 22px;
+        background: linear-gradient(160deg, rgba(40, 32, 80, 0.72), rgba(14, 13, 26, 0.88));
+        border: 1px solid rgba(143, 116, 255, 0.35);
+        box-shadow: 0 30px 80px rgba(40, 20, 140, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        font-family: var(--font-sans);
+        color: #FAF9F5;
+        text-align: left;
+        transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+        box-sizing: border-box;
+    }
+
+    /* Cabecera */
+    .mock-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.2rem; }
+    .mock-ico {
+        width: 40px; height: 40px; flex-shrink: 0; border-radius: 11px;
+        display: flex; align-items: center; justify-content: center;
+        background: #14122A; border: 1px solid rgba(143, 116, 255, 0.55);
+        color: #B9AAFF;
+        box-shadow: inset 0 0 12px rgba(124, 92, 255, 0.25);
+    }
+    .mock-ico svg { width: 20px; height: 20px; }
+    .mock-title { font-weight: 600; font-size: 1rem; }
+    .mock-sub { font-size: 0.75rem; opacity: 0.55; }
+    .mock-live { margin-left: auto; font-size: 0.7rem; color: #7CFFB2; letter-spacing: 0.05em; white-space: nowrap; }
+
+    /* Métricas */
+    .mock-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1.1rem; }
+    .mock-stats:last-child { margin-bottom: 0; }
+    .mock-stat {
+        padding: 0.7rem 0.6rem; border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .mock-stat span { display: block; font-size: 0.68rem; opacity: 0.6; margin-bottom: 0.2rem; }
+    .mock-stat strong { font-size: 1rem; }
+    .up { color: #7CFFB2; }
+    .down { color: #FF8FA3; }
+    .mock-foot { font-size: 0.75rem; opacity: 0.55; margin-top: 0.8rem; }
+
+    /* Lista de movimientos */
+    .mock-list { list-style: none; margin: 0; padding: 0; font-size: 0.82rem; }
+    .mock-list li { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .mock-list b { margin-left: auto; font-weight: 600; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.in { background: #7CFFB2; box-shadow: 0 0 8px #7CFFB2; }
+    .dot.out { background: #FF8FA3; box-shadow: 0 0 8px #FF8FA3; }
+
+    /* Barras (Cobros) */
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; margin-bottom: 1rem; }
+    .bars i {
+        flex: 1; height: var(--h); border-radius: 6px 6px 2px 2px;
+        background: linear-gradient(180deg, #8F74FF, rgba(61, 123, 255, 0.35));
+        transform-origin: bottom; transform: scaleY(0);
+    }
+    :global(.active) .bars i { animation: barGrow 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+    .bars i:nth-child(2) { animation-delay: 0.08s; } .bars i:nth-child(3) { animation-delay: 0.16s; }
+    .bars i:nth-child(4) { animation-delay: 0.24s; } .bars i:nth-child(5) { animation-delay: 0.32s; }
+    .bars i:nth-child(6) { animation-delay: 0.40s; } .bars i:nth-child(7) { animation-delay: 0.48s; }
+    @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+    /* Navegador (Desarrollo web) */
+    .browser { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(8, 8, 16, 0.6); margin-bottom: 1.1rem; }
+    .browser-bar { display: flex; align-items: center; gap: 5px; padding: 0.5rem 0.7rem; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    .browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+    .browser-bar i:nth-child(1) { background: #FF8FA3; } .browser-bar i:nth-child(2) { background: #FFD580; } .browser-bar i:nth-child(3) { background: #7CFFB2; }
+    .browser-bar span { margin-left: 0.5rem; font-size: 0.65rem; opacity: 0.5; padding: 0.15rem 0.6rem; border-radius: 6px; background: rgba(255, 255, 255, 0.05); flex: 1; }
+    .browser-hero {
+        padding: 1.1rem 1rem; display: flex; flex-direction: column; gap: 0.5rem;
+        background: radial-gradient(ellipse 80% 120% at 100% 0%, rgba(124, 92, 255, 0.4), transparent 70%);
+    }
+    .sk { border-radius: 6px; background: rgba(255, 255, 255, 0.14); }
+    .sk-title { width: 70%; height: 12px; background: linear-gradient(90deg, #FAF9F5, rgba(250, 249, 245, 0.4)); }
+    .sk-line  { width: 50%; height: 7px; }
+    .sk-btn   { width: 72px; height: 18px; border-radius: 999px; background: var(--ug-grad); margin-top: 0.3rem; }
+    .browser-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 1rem 1rem; }
+    .browser-cards span { height: 34px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.05); }
+    .score {
+        display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+        padding: 0.7rem 0.4rem; border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .score b {
+        width: 44px; height: 44px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.85rem; color: #7CFFB2;
+        background:
+            radial-gradient(closest-side, #15132A 78%, transparent 80%),
+            conic-gradient(#7CFFB2 calc(var(--v) * 1%), rgba(255, 255, 255, 0.08) 0);
+    }
+    .score span { font-size: 0.68rem; opacity: 0.6; }
+
+    /* Chat (IA) */
+    .chat { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.1rem; font-size: 0.8rem; line-height: 1.4; }
+    .msg { max-width: 80%; padding: 0.55rem 0.8rem 0.4rem; border-radius: 14px; opacity: 0; transform: translateY(8px); }
+    .msg time { display: block; text-align: right; font-size: 0.6rem; opacity: 0.5; margin-top: 0.15rem; }
+    .msg.in  { align-self: flex-start; background: rgba(255, 255, 255, 0.07); border-bottom-left-radius: 4px; }
+    .msg.out { align-self: flex-end; background: linear-gradient(135deg, rgba(124, 92, 255, 0.85), rgba(61, 123, 255, 0.75)); border-bottom-right-radius: 4px; }
+    :global(.active) .msg { animation: msgIn 0.45s ease forwards; }
+    :global(.active) .msg:nth-child(2) { animation-delay: 0.5s; }
+    :global(.active) .msg:nth-child(3) { animation-delay: 1.1s; }
+    :global(.active) .msg:nth-child(4) { animation-delay: 1.6s; }
+    @keyframes msgIn { to { opacity: 1; transform: translateY(0); } }
+    .typing { align-self: flex-start; display: flex; gap: 4px; padding: 0.55rem 0.8rem; border-radius: 14px; background: rgba(255, 255, 255, 0.07); }
+    .typing i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); animation: typing 1.2s ease-in-out infinite; }
+    .typing i:nth-child(2) { animation-delay: 0.15s; } .typing i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+    /* Gráfica de línea + publicaciones (Marketing) */
+    .line-chart { width: 100%; height: 90px; display: block; margin-bottom: 0.9rem; }
+    .line-chart .draw { stroke-dasharray: 420; stroke-dashoffset: 420; }
+    :global(.active) .line-chart .draw { animation: drawLine 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    .posts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .posts span { aspect-ratio: 1; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .posts .p1 { background: linear-gradient(135deg, #7C5CFF, #3D7BFF); }
+    .posts .p2 { background: linear-gradient(135deg, #C04DFF, #7C5CFF); }
+    .posts .p3 { background: linear-gradient(135deg, #3D7BFF, #14122A); }
+    .posts .p4 { background: linear-gradient(135deg, #8F74FF, #C04DFF); }
+    .posts .p5 { background: rgba(255, 255, 255, 0.05); border-style: dashed; }
+
+    /* Embudo (Ads) */
+    .funnel { display: flex; flex-direction: column; gap: 0.45rem; }
+    .funnel-row {
+        position: relative; display: flex; justify-content: space-between; align-items: center;
+        padding: 0.55rem 0.8rem; border-radius: 10px; font-size: 0.78rem;
+        background: rgba(255, 255, 255, 0.03); overflow: hidden; isolation: isolate;
+    }
+    .funnel-row::before {
+        content: ''; position: absolute; inset: 0; width: var(--w); z-index: -1; border-radius: 10px;
+        background: linear-gradient(90deg, rgba(124, 92, 255, 0.55), rgba(61, 123, 255, 0.3));
+        transform-origin: left; transform: scaleX(0);
+    }
+    :global(.active) .funnel-row::before { animation: funnelGrow 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+    :global(.active) .funnel-row:nth-child(2)::before { animation-delay: 0.12s; }
+    :global(.active) .funnel-row:nth-child(3)::before { animation-delay: 0.24s; }
+    :global(.active) .funnel-row:nth-child(4)::before { animation-delay: 0.36s; }
+    @keyframes funnelGrow { to { transform: scaleX(1); } }
+    .funnel-row span { opacity: 0.8; }
+
+    /* Kit de marca (Branding) */
+    .brand-logo {
+        display: flex; align-items: center; gap: 0.9rem; padding: 1rem; margin-bottom: 1rem;
+        border-radius: 14px; background: rgba(250, 249, 245, 0.04); border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .brand-mark {
+        width: 52px; height: 52px; border-radius: 16px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; color: #fff;
+        background: var(--ug-grad); box-shadow: 0 8px 24px rgba(124, 92, 255, 0.45);
+    }
+    .brand-name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 700; }
+    .brand-tag { font-size: 0.7rem; opacity: 0.55; }
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 1rem; }
+    .swatches div {
+        height: 58px; border-radius: 10px; background: var(--c);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex; align-items: flex-end; padding: 0.3rem;
+    }
+    .swatches span { font-size: 0.52rem; padding: 0.1rem 0.25rem; border-radius: 4px; background: rgba(13, 13, 18, 0.65); color: #FAF9F5; }
+    .type-rows div {
+        display: flex; align-items: center; gap: 0.8rem; padding: 0.5rem 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 0.8rem;
+    }
+    .type-rows em { margin-left: auto; font-style: normal; opacity: 0.55; }
+    .type-serif { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; width: 2.2rem; }
+    .type-sans  { font-family: var(--font-sans); font-size: 1.3rem; font-weight: 600; width: 2.2rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mock-float, .typing i { animation: none; }
+        .bars i, .funnel-row::before { transform: none; }
+        .msg { opacity: 1; transform: none; }
+        .line-chart .draw { stroke-dashoffset: 0; }
+    }
+
+
+    @keyframes floatIcon {
+        0%   { transform: translateY(0px)   translateZ(0); }
+        50%  { transform: translateY(-15px) translateZ(0); }
+        100% { transform: translateY(0px)   translateZ(0); }
+    }
+
+    @media (max-width: 900px) {
+        .mock-float { max-width: 360px; margin: 0 auto; }
+        .ui-mock    { padding: 1.1rem; }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+        .mock-float { max-width: 420px; }
+    }
+</style>

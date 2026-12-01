@@ -1,17 +1,81 @@
 ---
 /**
- * SeoHead.astro — Etiquetas para Google y para la vista previa al compartir
- * el enlace en WhatsApp, Facebook, etc.
+ * SeoHead.astro — Etiquetas para Google, para las IAs y para la vista previa
+ * al compartir el enlace en WhatsApp, Facebook, etc.
+ *
+ * Siempre incluye los datos estructurados del negocio (schema.org).
+ * Cada página puede agregar más con la prop `schema` (servicio, FAQ, migas…).
  */
-export interface Props { title: string; description: string; path?: string; }
-const { title, description, path = '/' } = Astro.props;
-const SITE = 'https://www.ungrowth.org';
+import { SITE, EMAIL, WHATSAPP, BUSINESS_ID, services, serviceUrl } from '../data/services';
+
+export interface Props {
+    title: string;
+    description: string;
+    path?: string;
+    schema?: Record<string, unknown>[];
+}
+const { title, description, path = '/', schema = [] } = Astro.props;
 const url = new URL(path, SITE).toString();
 const image = `${SITE}/logg2.jpg`;
+
+const business = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': BUSINESS_ID,
+    name: 'Unanimous Growth',
+    alternateName: 'UnGrowth',
+    slogan: 'Crecemos unánimes',
+    description: 'Agencia digital en Saltillo, Coahuila: páginas web, automatización con inteligencia artificial, marketing digital, publicidad en Meta Ads y Google Ads, branding y cobros digitales para negocios.',
+    url: `${SITE}/`,
+    logo: image,
+    image,
+    email: EMAIL,
+    telephone: `+${WHATSAPP}`,
+    priceRange: '$$',
+    currenciesAccepted: 'MXN',
+    address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Saltillo',
+        addressRegion: 'Coahuila',
+        addressCountry: 'MX',
+    },
+    areaServed: [
+        { '@type': 'City', name: 'Saltillo' },
+        { '@type': 'Country', name: 'México' },
+    ],
+    sameAs: [
+        'https://www.instagram.com/ungrowth_2026',
+        'https://www.facebook.com/share/1ZsqZMVPdF/',
+        'https://www.tiktok.com/@ungrowht',
+    ],
+    contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: `+${WHATSAPP}`,
+        email: EMAIL,
+        contactType: 'sales',
+        availableLanguage: ['es'],
+    },
+    hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Servicios de Unanimous Growth',
+        itemListElement: services.map((s) => ({
+            '@type': 'Offer',
+            itemOffered: {
+                '@type': 'Service',
+                name: s.name,
+                description: s.summary,
+                url: `${SITE}${serviceUrl(s)}`,
+            },
+        })),
+    },
+};
+
+const allSchema = [business, ...schema];
 ---
 
 <meta name="description" content={description}>
 <link rel="canonical" href={url}>
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0D0D12">
 <link rel="icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -30,3 +94,7 @@ const image = `${SITE}/logg2.jpg`;
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={image}>
+
+{allSchema.map((s) => (
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />
+))}

@@ -5,6 +5,14 @@ import Footer from '../components/Footer.astro';
 import LiquidCanvas from '../components/LiquidCanvas.astro';
 import Effects from '../components/Effects.astro';
 import SeoHead from '../components/SeoHead.astro';
+import FaqList from '../components/FaqList.astro';
+import { generalFaqs } from '../data/services';
+
+const faqSchema = [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: generalFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
 import ContactSection from '../components/ContactSection.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import CobrosIcon from '../components/CobrosIcon.astro';
@@ -15,11 +23,12 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unanimous Growth | Crecemos Unanimes</title>
+    <title>Unanimous Growth | Agencia digital en Saltillo</title>
     <SeoHead
-        title="Unanimous Growth | Crecemos Unánimes"
-        description="Agencia digital en Saltillo: páginas web, automatización con inteligencia artificial, marketing, publicidad digital, branding y cobros digitales para hacer crecer tu negocio."
+        title="Unanimous Growth | Agencia digital en Saltillo"
+        description="Agencia digital en Saltillo: páginas web, chatbots e IA, marketing, publicidad digital, branding y cobros digitales para hacer crecer tu negocio."
         path="/"
+        schema={faqSchema}
     />
     <!-- Dark bg painted immediately so browser never flashes white -->
     <style>html{background-color:#0D0D12}</style>
@@ -52,7 +61,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
         </div>
 
         <div class="hero-content gsap-hero relative-layer">
-            <a href="/servicios#cobros" class="fx-chip hero-chip">
+            <a href="/servicios/cobros-digitales" class="fx-chip hero-chip">
                 <span class="fx-chip-tag">Nuevo</span>
                 Cobros Digitales para tu negocio
                 <span class="fx-chip-arrow">→</span>
@@ -125,7 +134,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 
                 <!-- Desarrollo Web -->
                 <div class="service-card fx-spotlight gsap-stagger">
-                    <a href="/servicios#desarrollo" class="service-link">
+                    <a href="/servicios/desarrollo-web" class="service-link">
                         <div class="icon-container">
                             <ServiceIcon name="web" size={96} />
                         </div>
@@ -135,7 +144,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 
                 <!-- IA / Automatización -->
                 <div class="service-card fx-spotlight gsap-stagger">
-                    <a href="/servicios#ia" class="service-link">
+                    <a href="/servicios/inteligencia-artificial" class="service-link">
                         <div class="icon-container">
                             <ServiceIcon name="ia" size={96} />
                         </div>
@@ -145,7 +154,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 
                 <!-- Marketing Digital -->
                 <div class="service-card fx-spotlight gsap-stagger">
-                    <a href="/servicios#marketing" class="service-link">
+                    <a href="/servicios/marketing-digital" class="service-link">
                         <div class="icon-container">
                             <ServiceIcon name="marketing" size={96} />
                         </div>
@@ -155,7 +164,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 
                 <!-- Publicidad Digital (Ads) -->
                 <div class="service-card fx-spotlight gsap-stagger">
-                    <a href="/servicios#ads" class="service-link">
+                    <a href="/servicios/publicidad-digital" class="service-link">
                         <div class="icon-container">
                             <ServiceIcon name="ads" size={96} />
                         </div>
@@ -165,7 +174,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 
                 <!-- Branding -->
                 <div class="service-card fx-spotlight gsap-stagger">
-                    <a href="/servicios#branding" class="service-link">
+                    <a href="/servicios/branding" class="service-link">
                         <div class="icon-container">
                             <ServiceIcon name="branding" size={96} />
                         </div>
@@ -185,7 +194,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 
                 <!-- NUEVO: Cobros Digitales (tarjeta destacada, ancho completo) -->
                 <div class="service-card service-featured fx-spotlight gsap-stagger">
-                    <a href="/servicios#cobros" class="service-link featured-link">
+                    <a href="/servicios/cobros-digitales" class="service-link featured-link">
                         <div class="featured-icon">
                             <CobrosIcon size={96} />
                         </div>
@@ -204,6 +213,14 @@ import ServiceIcon from '../components/ServiceIcon.astro';
         <a href="#inicio" class="scroll-down-btn" aria-label="Subir al inicio" style="position: relative; margin-top: 20px;">
             <svg style="transform: rotate(180deg);" viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </a>
+    </section>
+
+    <section id="preguntas" class="home-section faq-section" data-liquid-level="0.3">
+        <div class="content-wrapper text-center">
+            <span class="fx-eyebrow">Preguntas frecuentes</span>
+            <h2 class="title-serif-huge" style="margin: 1rem 0 2.5rem;">Resolvemos tus dudas</h2>
+            <FaqList faqs={generalFaqs} />
+        </div>
     </section>
 
     <ContactSection />
@@ -422,6 +439,9 @@ import ServiceIcon from '../components/ServiceIcon.astro';
         background: linear-gradient(90deg, transparent, rgba(143, 116, 255, 0.35), transparent);
     }
     .home-section .body-large strong { color: #fff; }
+
+    /* Preguntas frecuentes */
+    .faq-section { position: relative; padding: 110px 0 100px; scroll-margin-top: 80px; }
     .home-section .subtitle-large,
     .home-section .body-large { color: rgba(250, 249, 245, 0.86); }
     

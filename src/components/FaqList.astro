@@ -1,0 +1,63 @@
+---
+/**
+ * FaqList.astro — Preguntas frecuentes en acordeón (<details>), accesible y sin JavaScript.
+ * Los datos estructurados FAQPage los agrega la página vía SeoHead.
+ */
+import type { Faq } from '../data/services';
+export interface Props { faqs: Faq[]; }
+const { faqs } = Astro.props;
+---
+
+<div class="faq-list">
+    {faqs.map((f, i) => (
+        <details class="faq-item" open={i === 0}>
+            <summary>
+                <span>{f.q}</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>{f.a}</p>
+        </details>
+    ))}
+</div>
+
+<style>
+    .faq-list { display: flex; flex-direction: column; gap: 0.8rem; max-width: 820px; margin: 0 auto; text-align: left; }
+    .faq-item {
+        border-radius: 16px;
+        background: rgba(20, 18, 36, 0.55);
+        border: 1px solid rgba(250, 249, 245, 0.09);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .faq-item[open] { border-color: rgba(143, 116, 255, 0.45); background: rgba(26, 22, 48, 0.65); }
+    summary {
+        list-style: none;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: 1.15rem 1.4rem;
+        cursor: pointer;
+        font-family: 'Playfair Display', serif; font-size: 1.12rem; font-weight: 700; color: #FAF9F5;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline: 2px solid #8F74FF; outline-offset: 2px; border-radius: 16px; }
+    .faq-icon {
+        position: relative; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+        border: 1px solid rgba(143, 116, 255, 0.5);
+    }
+    .faq-icon::before, .faq-icon::after {
+        content: ''; position: absolute; left: 50%; top: 50%;
+        width: 11px; height: 2px; border-radius: 2px; background: #CFC4FF;
+        transform: translate(-50%, -50%);
+        transition: transform 0.25s ease;
+    }
+    .faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-item[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .faq-item p {
+        margin: 0; padding: 0 1.4rem 1.3rem;
+        font-family: 'Inter', sans-serif; font-size: 1rem; line-height: 1.65;
+        color: rgba(250, 249, 245, 0.78);
+    }
+    @media (max-width: 600px) {
+        summary { font-size: 1rem; padding: 1rem 1.1rem; }
+        .faq-item p { padding: 0 1.1rem 1.1rem; font-size: 0.95rem; }
+    }
+</style>

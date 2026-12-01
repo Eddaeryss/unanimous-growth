@@ -1,0 +1,396 @@
+---
+// src/pages/servicios/[slug].astro — una página propia por servicio (SEO + IAs)
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import LiquidCanvas from '../../components/LiquidCanvas.astro';
+import Effects from '../../components/Effects.astro';
+import SeoHead from '../../components/SeoHead.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import WhatsAppFloat from '../../components/WhatsAppFloat.astro';
+import ServiceMock from '../../components/ServiceMock.astro';
+import ServiceIcon from '../../components/ServiceIcon.astro';
+import CobrosIcon from '../../components/CobrosIcon.astro';
+import FaqList from '../../components/FaqList.astro';
+import { services, SITE, BUSINESS_ID, waLink, serviceUrl, type Service } from '../../data/services';
+
+export function getStaticPaths() {
+    return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+const { service: s } = Astro.props as { service: Service };
+const others = services.filter((o) => o.slug !== s.slug);
+const pageUrl = `${SITE}${serviceUrl(s)}`;
+
+const steps = [
+    { title: 'Platicamos', text: 'Nos cuentas por WhatsApp qué necesita tu negocio.' },
+    { title: 'Te cotizamos', text: 'Recibes una propuesta clara con precio y alcance.' },
+    { title: 'Lo hacemos', text: 'Implementamos la solución y te la mostramos antes de entregarla.' },
+    { title: 'Te acompañamos', text: 'Te explicamos cómo usarla y resolvemos tus dudas.' },
+];
+
+const schema = [
+    {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': `${pageUrl}#servicio`,
+        name: s.name,
+        serviceType: s.name,
+        description: s.seoDescription,
+        url: pageUrl,
+        provider: { '@id': BUSINESS_ID },
+        areaServed: [{ '@type': 'City', name: 'Saltillo' }, { '@type': 'Country', name: 'México' }],
+        offers: s.features.map((f) => ({
+            '@type': 'Offer',
+            name: f.name,
+            description: f.price,
+            priceCurrency: 'MXN',
+            ...(f.min !== undefined
+                ? {
+                      priceSpecification: {
+                          '@type': 'PriceSpecification',
+                          priceCurrency: 'MXN',
+                          minPrice: f.min,
+                          ...(f.max !== undefined ? { maxPrice: f.max } : {}),
+                      },
+                  }
+                : {}),
+        })),
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: s.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+    },
+    {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${SITE}/servicios` },
+            { '@type': 'ListItem', position: 3, name: s.name, item: pageUrl },
+        ],
+    },
+];
+---
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{s.seoTitle}</title>
+    <SeoHead title={s.seoTitle} description={s.seoDescription} path={serviceUrl(s)} schema={schema} />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <LiquidCanvas fixed intensity={1} />
+    <Header initialTheme="dark" logoHref="/" />
+
+    <main>
+        <!-- ═══ HERO ═══ -->
+        <section class="sp-hero" data-liquid-level="0.85">
+            <div class="sp-wrap sp-split">
+                <div class="sp-hero-text reveal">
+                    <nav class="crumbs" aria-label="Ruta de navegación">
+                        <a href="/">Inicio</a><span aria-hidden="true">/</span>
+                        <a href="/servicios">Servicios</a><span aria-hidden="true">/</span>
+                        <span aria-current="page">{s.pill === 'Nuevo servicio' ? 'Cobros digitales' : s.pill}</span>
+                    </nav>
+                    <span class:list={['svc-pill', { 'is-new': s.isNew }]}><b>{s.number}</b> {s.pill}</span>
+                    <h1>{s.h1} <span class="fx-gradient-text">{s.h1Highlight}</span></h1>
+                    <p class="sp-lead">{s.intro}</p>
+                    <div class="sp-ctas">
+                        <a href={waLink(s.waMessage)} target="_blank" rel="noopener noreferrer" class="btn-solid fx-magnetic">Cotizar por WhatsApp</a>
+                        <a href="#precios" class="btn-ghost">Ver precios</a>
+                    </div>
+                </div>
+                <div class="sp-hero-visual mock-visual reveal" aria-hidden="true">
+                    <ServiceMock name={s.key} />
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ PRECIOS ═══ -->
+        <section id="precios" class="sp-section" data-liquid-level="0.3">
+            <div class="sp-wrap sp-split sp-split-top">
+                <div class="sp-col reveal">
+                    <span class="fx-eyebrow">Qué hacemos</span>
+                    <h2>¿Cómo te ayudamos?</h2>
+                    {s.details.map((p) => <p class="sp-text">{p}</p>)}
+                </div>
+                <div class="price-card fx-spotlight reveal">
+                    <h3>Precios</h3>
+                    <ul class="price-list">
+                        {s.features.map((f) => (
+                            <li><span>✓ {f.name}</span><b>{f.price}</b></li>
+                        ))}
+                    </ul>
+                    {s.note && <p class="price-note">ℹ️ {s.note}</p>}
+                    <p class="price-currency">Precios en pesos mexicanos (MXN).</p>
+                    <a href={waLink(s.waMessage)} target="_blank" rel="noopener noreferrer" class="btn-solid btn-block fx-magnetic">Cotizar este servicio</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ BENEFICIOS ═══ -->
+        <section class="sp-section" data-liquid-level="0.3">
+            <div class="sp-wrap">
+                <div class="sp-head reveal">
+                    <span class="fx-eyebrow">Beneficios</span>
+                    <h2>Lo que gana tu negocio</h2>
+                </div>
+                <div class="benefits">
+                    {s.benefits.map((b, i) => (
+                        <div class="benefit fx-spotlight reveal">
+                            <span class="benefit-num">0{i + 1}</span>
+                            <h3>{b.title}</h3>
+                            <p>{b.text}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ PROCESO ═══ -->
+        <section class="sp-section" data-liquid-level="0.3">
+            <div class="sp-wrap">
+                <div class="sp-head reveal">
+                    <span class="fx-eyebrow">Cómo trabajamos</span>
+                    <h2>De la idea a tu negocio funcionando</h2>
+                </div>
+                <ol class="steps">
+                    {steps.map((st, i) => (
+                        <li class="step reveal">
+                            <span class="step-num">{i + 1}</span>
+                            <h3>{st.title}</h3>
+                            <p>{st.text}</p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+        </section>
+
+        <!-- ═══ FAQ ═══ -->
+        <section class="sp-section" data-liquid-level="0.3">
+            <div class="sp-wrap">
+                <div class="sp-head reveal">
+                    <span class="fx-eyebrow">Preguntas frecuentes</span>
+                    <h2>Resolvemos tus dudas</h2>
+                </div>
+                <div class="reveal"><FaqList faqs={s.faqs} /></div>
+            </div>
+        </section>
+
+        <!-- ═══ OTROS SERVICIOS ═══ -->
+        <section class="sp-section" data-liquid-level="0.35">
+            <div class="sp-wrap">
+                <div class="sp-head reveal">
+                    <span class="fx-eyebrow">También te puede interesar</span>
+                    <h2>Otros servicios</h2>
+                </div>
+                <div class="others">
+                    {others.map((o) => (
+                        <a href={serviceUrl(o)} class="other fx-spotlight reveal">
+                            {o.key === 'cobros' ? <CobrosIcon size={56} /> : <ServiceIcon name={o.key as any} size={56} />}
+                            <span class="other-text">
+                                <b>{o.name}</b>
+                                <small>{o.summary}</small>
+                            </span>
+                            <span class="other-arrow" aria-hidden="true">→</span>
+                        </a>
+                    ))}
+                </div>
+                <p class="all-link reveal"><a href="/servicios#paquetes">Ver todos los servicios y paquetes →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <ContactSection />
+    <Footer />
+    <Effects />
+    <WhatsAppFloat message={s.waMessage} />
+
+    <script>
+        // Aparición al entrar en pantalla (también arranca las animaciones de la pantalla de ejemplo)
+        const els = document.querySelectorAll<HTMLElement>('.reveal');
+        const io = new IntersectionObserver((entries, obs) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        els.forEach((el) => io.observe(el));
+    </script>
+</body>
+</html>
+
+<style is:global>
+    :root {
+        --color-cream: #FAF9F5;
+        --font-serif: 'Playfair Display', serif;
+        --font-script: 'Great Vibes', cursive;
+        --font-sans: 'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; background-color: #0D0D12; }
+    @media (min-width: 1024px) { html { zoom: 0.8; } }
+    body { margin: 0; padding: 0; font-family: var(--font-serif); background-color: #0D0D12; color: var(--color-cream); overflow-x: clip; }
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 700; margin: 0; }
+    p { font-family: var(--font-sans); }
+    a { text-decoration: none; color: inherit; }
+</style>
+
+<style>
+    main { position: relative; z-index: 1; }
+
+    .sp-wrap { max-width: 1180px; margin: 0 auto; padding: 0 2rem; box-sizing: border-box; }
+    .sp-split { display: flex; align-items: center; justify-content: space-between; gap: 4rem; }
+    .sp-split-top { align-items: flex-start; }
+
+    /* Secciones transparentes con retícula sutil (el fondo líquido global va detrás) */
+    .sp-hero, .sp-section {
+        position: relative;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 48px 48px, 48px 48px;
+        scroll-margin-top: 80px;
+    }
+    .sp-hero { min-height: 100vh; display: flex; align-items: center; padding: 130px 0 80px; box-sizing: border-box; }
+    .sp-section { padding: 100px 0; }
+    .sp-section::before {
+        content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+        width: min(1100px, 90%); height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(143, 116, 255, 0.35), transparent);
+    }
+
+    /* Migas de pan */
+    .crumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; font-family: var(--font-sans); font-size: 0.82rem; color: rgba(250, 249, 245, 0.55); }
+    .crumbs a:hover { color: #CFC4FF; }
+    .crumbs [aria-current] { color: rgba(250, 249, 245, 0.85); }
+
+    /* Etiqueta numerada */
+    .svc-pill {
+        display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1.2rem;
+        font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+        padding: 0.35rem 0.95rem 0.35rem 0.4rem; border-radius: 999px;
+        color: #CFC4FF; background: rgba(124, 92, 255, 0.12); border: 1px solid rgba(143, 116, 255, 0.4);
+    }
+    .svc-pill b { display: inline-flex; align-items: center; justify-content: center; min-width: 1.7rem; height: 1.3rem; padding: 0 0.3rem; border-radius: 999px; background: rgba(124, 92, 255, 0.35); color: #fff; }
+    .svc-pill.is-new { color: #fff; border-color: transparent; background: var(--ug-grad); box-shadow: 0 0 20px rgba(124, 92, 255, 0.45); }
+    .svc-pill.is-new b { background: rgba(13, 13, 18, 0.35); }
+
+    .sp-hero-text { flex: 1.15; }
+    .sp-hero-visual { flex: 0.85; display: flex; justify-content: center; }
+    h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.1; margin-bottom: 1.4rem; }
+    .sp-lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.7; color: rgba(250, 249, 245, 0.82); margin: 0 0 2rem; max-width: 620px; }
+
+    .sp-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+    .btn-solid, .btn-ghost {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+        padding: 0 1.6rem; border-radius: 999px;
+        font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        box-sizing: border-box;
+    }
+    .btn-solid { color: #fff; background: linear-gradient(110deg, #7C5CFF, #3D7BFF); box-shadow: 0 10px 28px rgba(124, 92, 255, 0.4); }
+    .btn-solid:hover { box-shadow: 0 14px 36px rgba(124, 92, 255, 0.6); }
+    .btn-ghost { color: var(--color-cream); border: 1px solid rgba(250, 249, 245, 0.3); }
+    .btn-ghost:hover { border-color: #8F74FF; background: rgba(124, 92, 255, 0.15); }
+    .btn-block { width: 100%; margin-top: 1.4rem; }
+
+    /* Encabezados de sección */
+    .sp-head { text-align: center; margin-bottom: 3rem; }
+    h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); margin-top: 0.9rem; }
+    .sp-col h2 { margin-bottom: 1.2rem; }
+    .sp-col { flex: 1; }
+    .sp-text { font-size: 1.08rem; line-height: 1.75; color: rgba(250, 249, 245, 0.8); margin: 0 0 1rem; }
+
+    /* Tarjeta de precios */
+    .price-card {
+        flex: 1; padding: 2rem; border-radius: 22px;
+        background: linear-gradient(160deg, rgba(40, 32, 80, 0.7), rgba(14, 13, 26, 0.85));
+        border: 1px solid rgba(143, 116, 255, 0.35);
+        box-shadow: 0 30px 80px rgba(40, 20, 140, 0.35);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        box-sizing: border-box;
+    }
+    .price-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .price-list { list-style: none; margin: 0; padding: 0; font-family: var(--font-sans); }
+    .price-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-size: 0.98rem; }
+    .price-list span { color: rgba(250, 249, 245, 0.85); }
+    .price-list b { white-space: nowrap; color: #fff; }
+    .price-note { font-size: 0.85rem; font-style: italic; color: rgba(250, 249, 245, 0.6); margin: 0.9rem 0 0; line-height: 1.5; }
+    .price-currency { font-size: 0.78rem; color: rgba(250, 249, 245, 0.45); margin: 0.4rem 0 0; }
+
+    /* Beneficios */
+    .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .benefit, .step {
+        padding: 1.8rem; border-radius: 20px;
+        background: rgba(20, 18, 36, 0.55); border: 1px solid rgba(250, 249, 245, 0.09);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .benefit-num { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; color: #A898FF; }
+    .benefit h3, .step h3 { font-size: 1.3rem; margin: 0.6rem 0 0.5rem; }
+    .benefit p, .step p { margin: 0; font-size: 0.98rem; line-height: 1.6; color: rgba(250, 249, 245, 0.72); }
+
+    /* Proceso */
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; counter-reset: none; }
+    .step-num {
+        display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px;
+        font-family: var(--font-sans); font-weight: 700; color: #fff; background: var(--ug-grad);
+        box-shadow: 0 8px 20px rgba(124, 92, 255, 0.4);
+    }
+
+    /* Otros servicios */
+    .others { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .other {
+        display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.3rem; border-radius: 18px;
+        background: rgba(20, 18, 36, 0.55); border: 1px solid rgba(250, 249, 245, 0.09);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .other:hover { transform: translateY(-4px); background: rgba(30, 26, 56, 0.65); }
+    .other-text { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+    .other-text b { font-family: var(--font-serif); font-size: 1.08rem; }
+    .other-text small { font-family: var(--font-sans); font-size: 0.82rem; line-height: 1.45; color: rgba(250, 249, 245, 0.6); }
+    .other-arrow { font-size: 1.3rem; color: #CFC4FF; transition: transform 0.25s ease; }
+    .other:hover .other-arrow { transform: translateX(4px); }
+    .all-link { text-align: center; margin: 2rem 0 0; font-family: var(--font-sans); font-weight: 600; }
+    .all-link a { color: #CFC4FF; }
+    .all-link a:hover { color: #fff; }
+
+    /* Aparición */
+    .reveal { opacity: 0; translate: 0 24px; transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .reveal.active { opacity: 1; translate: 0 0; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: none; transition: none; } }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+        .steps { grid-template-columns: repeat(2, 1fr); }
+        .sp-split { gap: 2.5rem; }
+    }
+    @media (max-width: 900px) {
+        .sp-split, .sp-split-top { flex-direction: column; align-items: stretch; }
+        .sp-hero { min-height: auto; padding: 120px 0 70px; }
+        .sp-hero-visual { width: 100%; }
+        .benefits { grid-template-columns: 1fr; }
+        .others { grid-template-columns: 1fr; }
+        .sp-section { padding: 80px 0; }
+    }
+    @media (min-width: 601px) and (max-width: 900px) {
+        .benefits { grid-template-columns: repeat(3, 1fr); }
+        .others { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+        .sp-wrap { padding: 0 1.2rem; }
+        .steps { grid-template-columns: 1fr; }
+        .sp-ctas a { flex: 1 1 100%; }
+        .price-card { padding: 1.4rem; }
+        .price-list li { flex-direction: column; gap: 0.15rem; }
+        .price-list b { white-space: normal; }
+    }
+</style>
