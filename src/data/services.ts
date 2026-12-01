@@ -5,7 +5,7 @@
  */
 
 export const SITE = 'https://www.ungrowth.org';
-export const WHATSAPP = '528449102095';
+export const WHATSAPP = '528441406208';
 export const EMAIL = 'Unanimousgrowth@gmail.com';
 export const BUSINESS_ID = `${SITE}/#negocio`;
 
@@ -252,7 +252,7 @@ export const services: Service[] = [
 export const generalFaqs: Faq[] = [
     { q: '¿Qué servicios ofrece Unanimous Growth?', a: 'Desarrollo de páginas web, automatización con inteligencia artificial (chatbots de WhatsApp, asistentes con CRM y recepcionista telefónica), marketing digital, publicidad en Meta Ads y Google Ads, branding, y cobros digitales con control de caja.' },
     { q: '¿Dónde están ubicados?', a: 'Estamos en Saltillo, Coahuila, México.' },
-    { q: '¿Cómo puedo pedir una cotización?', a: `Escríbenos por WhatsApp al +52 844 910 2095 o al correo ${EMAIL}.` },
+    { q: '¿Cómo puedo pedir una cotización?', a: `Escríbenos por WhatsApp al +52 844 140 6208 o al correo ${EMAIL}.` },
     { q: '¿Tienen paquetes?', a: 'Sí: Salto Digital (desde $4,500 MXN de instalación), Piloto Automático ($4,900 MXN de instalación), Paquete Presencia ($2,500–$3,500 MXN), The Growth ($7,500–$11,500 MXN al mes), Unanimous Enterprise ($25,000–$35,000 MXN) y Ecosistema Personalizado con cotización a medida.' },
     { q: '¿Cuánto cuesta una página web?', a: 'Desde $2,000 MXN para una landing page. Un sitio corporativo cuesta entre $3,500 y $4,500 MXN y una tienda en línea entre $8,000 y $12,000 MXN.' },
 ];
