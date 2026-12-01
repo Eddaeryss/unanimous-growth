@@ -1,0 +1,222 @@
+---
+/**
+ * ContactSection.astro — Sección "Contáctanos".
+ * Tarjetas de vidrio con la información de contacto + llamada a la acción.
+ * Se usa en Inicio y en Servicios, justo antes del pie de página.
+ */
+const waHref = `https://wa.me/528449102095?text=${encodeURIComponent('Hola Unanimous Growth, me gustaría platicar sobre un proyecto.')}`;
+---
+
+<section id="contacto" class="contact-section" data-liquid-level="0.55">
+    <div class="contact-inner">
+        <div class="contact-head contact-reveal">
+            <span class="fx-eyebrow">Contáctanos</span>
+            <h2 class="contact-title">Hablemos de tu <span class="fx-gradient-text">proyecto</span></h2>
+            <p class="contact-sub">Cuéntanos qué necesita tu negocio y te respondemos con una propuesta clara. Sin compromiso.</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- WhatsApp: tarjeta principal -->
+            <a href={waHref} target="_blank" rel="noopener noreferrer" class="contact-card is-main fx-spotlight contact-reveal">
+                <span class="c-ico c-ico-wa">
+                    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.002 2.05A13.91 13.91 0 0 0 2.096 15.96c0 2.45.635 4.84 1.84 6.95L2 29.91l7.16-1.875a13.92 13.92 0 0 0 6.842 1.785h.005A13.912 13.912 0 0 0 29.912 15.96 13.913 13.913 0 0 0 16.002 2.05zm0 23.366a11.536 11.536 0 0 1-5.875-1.6l-.42-.25-4.364 1.144 1.164-4.25-.274-.436A11.532 11.532 0 0 1 4.453 15.96a11.554 11.554 0 0 1 11.55-11.554 11.554 11.554 0 0 1 11.553 11.555 11.554 11.554 0 0 1-11.554 11.455zm6.336-8.663c-.347-.174-2.05-1.013-2.368-1.13-.318-.115-.55-.173-.78.174-.23.346-.897 1.128-1.098 1.36-.2.23-.404.26-.75.086-.347-.173-1.464-.54-2.79-1.724-1.03-1.03-1.725-2.305-1.927-2.652-.202-.347-.022-.535.152-.708.156-.155.347-.404.52-.606.174-.203.232-.347.347-.578.116-.23.058-.433-.028-.606-.087-.173-.78-1.88-1.07-2.574-.28-.675-.568-.583-.78-.594-.2-.01-.432-.012-.663-.012a1.27 1.27 0 0 0-.925.433c-.318.347-1.214 1.186-1.214 2.89s1.243 3.352 1.416 3.583c.174.23 2.44 3.73 5.91 5.23 2.835 1.226 3.468 1.13 4.103 1.07.636-.057 2.05-.838 2.34-1.648.29-.81.29-1.503.203-1.648-.087-.145-.318-.23-.665-.405z"/></svg>
+                </span>
+                <span class="c-label">WhatsApp</span>
+                <span class="c-value">+52 844 910 2095</span>
+                <span class="c-hint">La forma más rápida de hablar con nosotros</span>
+                <span class="c-cta">Escríbenos <span aria-hidden="true">→</span></span>
+            </a>
+
+            <!-- Correo -->
+            <a href="mailto:Unanimousgrowth@gmail.com" class="contact-card fx-spotlight contact-reveal">
+                <span class="c-ico">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+                </span>
+                <span class="c-label">Correo</span>
+                <span class="c-value c-email">Unanimousgrowth@gmail.com</span>
+                <span class="c-cta">Enviar correo <span aria-hidden="true">→</span></span>
+            </a>
+
+            <!-- Ubicación -->
+            <div class="contact-card fx-spotlight contact-reveal">
+                <span class="c-ico">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                </span>
+                <span class="c-label">Ubicación</span>
+                <span class="c-value">Saltillo, Coahuila, México</span>
+                <span class="c-hint">Trabajamos con negocios de todo México</span>
+            </div>
+
+            <!-- Redes sociales (ocupa dos columnas para cerrar la cuadrícula) -->
+            <div class="contact-card is-social fx-spotlight contact-reveal">
+                <span class="c-ico">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+                </span>
+                <span class="c-label">Síguenos</span>
+                <div class="c-socials">
+                    <a href="https://www.instagram.com/ungrowth_2026?igsh=NXdwYjVwNjV4azNo" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/1ZsqZMVPdF/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        <span>Facebook</span>
+                    </a>
+                    <a href="https://www.tiktok.com/@ungrowht?_r=1&_t=ZS-94RvqWMhxNB" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.86 4.86 0 0 1-1.01-.07z"/></svg>
+                        <span>TikTok</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Aparición escalonada al entrar en pantalla
+    const reveal = document.querySelectorAll<HTMLElement>('.contact-reveal');
+    const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); }
+        });
+    }, { threshold: 0.15 });
+    reveal.forEach((el, i) => { el.style.transitionDelay = `${i * 0.08}s`; io.observe(el); });
+</script>
+
+<style>
+    .contact-section {
+        position: relative;
+        z-index: 1;
+        padding: 120px 2rem 110px;
+        color: #FAF9F5;
+        background-image:
+            linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 48px 48px, 48px 48px;
+        scroll-margin-top: 80px;
+    }
+    .contact-section::before {
+        content: '';
+        position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+        width: min(1100px, 90%); height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(143, 116, 255, 0.4), transparent);
+    }
+    .contact-inner { max-width: 1100px; margin: 0 auto; }
+
+    .contact-head { text-align: center; margin-bottom: 3.5rem; }
+    .contact-title {
+        font-family: 'Playfair Display', serif; font-weight: 700;
+        font-size: clamp(2.2rem, 4vw, 3.4rem);
+        margin: 1rem 0 0.8rem;
+    }
+    .contact-sub {
+        font-family: 'Inter', sans-serif; font-size: 1.1rem; line-height: 1.6;
+        color: rgba(250, 249, 245, 0.75);
+        max-width: 620px; margin: 0 auto;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 1.2rem;
+    }
+    .contact-card {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem;
+        padding: 1.6rem;
+        border-radius: 20px;
+        background: rgba(20, 18, 36, 0.55);
+        border: 1px solid rgba(250, 249, 245, 0.09);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        font-family: 'Inter', sans-serif;
+        color: inherit; text-decoration: none;
+        transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease;
+        min-width: 0;
+    }
+    a.contact-card:hover { transform: translateY(-6px); background: rgba(30, 26, 56, 0.65); }
+
+    /* WhatsApp ocupa dos filas: es la acción principal */
+    .contact-card.is-main {
+        grid-row: span 2;
+        justify-content: flex-end;
+        padding: 2rem;
+        background:
+            radial-gradient(ellipse 90% 70% at 0% 0%, rgba(37, 211, 102, 0.18), transparent 60%),
+            radial-gradient(ellipse 80% 80% at 100% 100%, rgba(124, 92, 255, 0.3), transparent 65%),
+            rgba(20, 18, 36, 0.65);
+        border-color: rgba(143, 116, 255, 0.4);
+    }
+    .is-main .c-value { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+    .is-main .c-cta {
+        margin-top: 1.4rem;
+        padding: 0.8rem 1.4rem; border-radius: 999px;
+        background: linear-gradient(145deg, #2EE07A, #1EB257); color: #fff;
+        box-shadow: 0 10px 26px rgba(37, 211, 102, 0.35);
+    }
+    .is-main .c-ico { margin-bottom: auto; }
+
+    /* Redes: ancho doble, ícono + texto a la izquierda y botones a la derecha */
+    .contact-card.is-social {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        column-gap: 1rem;
+        align-items: center;
+    }
+    .is-social .c-ico { grid-row: span 2; margin-bottom: 0; }
+    .is-social .c-socials { margin-top: 0.4rem; }
+
+    .c-ico {
+        width: 48px; height: 48px; border-radius: 14px; margin-bottom: 0.9rem;
+        display: flex; align-items: center; justify-content: center;
+        color: #B9AAFF;
+        background: #14122A; border: 1px solid rgba(143, 116, 255, 0.5);
+        box-shadow: inset 0 0 14px rgba(124, 92, 255, 0.25);
+    }
+    .c-ico svg { width: 22px; height: 22px; }
+    .c-ico-wa { width: 60px; height: 60px; border-radius: 18px; color: #2EE07A; border-color: rgba(46, 224, 122, 0.5); box-shadow: inset 0 0 16px rgba(46, 224, 122, 0.2); }
+    .c-ico-wa svg { width: 30px; height: 30px; }
+
+    .c-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #A898FF; }
+    .c-value { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+    .c-email { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 600; word-break: break-all; }
+    .c-hint { font-size: 0.85rem; color: rgba(250, 249, 245, 0.6); }
+    .c-cta {
+        margin-top: 0.8rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em;
+        color: #CFC4FF; display: inline-flex; gap: 0.4rem; align-items: center;
+    }
+    .c-cta span { transition: transform 0.25s ease; }
+    .contact-card:hover .c-cta span { transform: translateX(4px); }
+
+    .c-socials { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
+    .c-socials a {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.45rem 0.8rem; border-radius: 999px;
+        font-size: 0.8rem; font-weight: 600; color: rgba(250, 249, 245, 0.85); text-decoration: none;
+        background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+    .c-socials a:hover { border-color: rgba(143, 116, 255, 0.7); background: rgba(124, 92, 255, 0.18); color: #fff; }
+    .c-socials svg { width: 16px; height: 16px; }
+
+    /* Aparición */
+    .contact-reveal { opacity: 0; translate: 0 24px; transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.3s ease; }
+    .contact-reveal.is-in { opacity: 1; translate: 0 0; }
+
+    @media (max-width: 1024px) {
+        .contact-grid { grid-template-columns: 1fr 1fr; }
+        .contact-card.is-main { grid-column: 1 / -1; grid-row: auto; min-height: 240px; }
+    }
+    @media (max-width: 640px) {
+        .contact-section { padding: 90px 1.2rem 90px; }
+        .contact-grid { grid-template-columns: 1fr; }
+        .contact-card.is-social { grid-column: auto; display: flex; }
+        .is-social .c-ico { margin-bottom: 0.9rem; }
+        .contact-head { margin-bottom: 2.5rem; }
+        .contact-sub { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .contact-reveal { opacity: 1; translate: none; transition: none; }
+    }
+</style>

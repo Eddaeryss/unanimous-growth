@@ -1,0 +1,78 @@
+---
+/**
+ * WhatsAppFloat.astro — Botón flotante de WhatsApp.
+ * Capa propia (z-index alto + isolation) para que SIEMPRE quede encima
+ * del fondo líquido y de cualquier sección. En escritorio muestra la
+ * etiqueta "¿Hablamos?" al pasar el mouse.
+ */
+export interface Props { message?: string; }
+const { message = 'Hola, me interesa iniciar un proyecto.' } = Astro.props;
+const href = `https://wa.me/528449102095?text=${encodeURIComponent(message)}`;
+---
+
+<a href={href} target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Escríbenos por WhatsApp">
+    <span class="wa-label">¿Hablamos?</span>
+    <span class="wa-btn">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16.002 2.05A13.91 13.91 0 0 0 2.096 15.96c0 2.45.635 4.84 1.84 6.95L2 29.91l7.16-1.875a13.92 13.92 0 0 0 6.842 1.785h.005A13.912 13.912 0 0 0 29.912 15.96 13.913 13.913 0 0 0 16.002 2.05zm0 23.366a11.536 11.536 0 0 1-5.875-1.6l-.42-.25-4.364 1.144 1.164-4.25-.274-.436A11.532 11.532 0 0 1 4.453 15.96a11.554 11.554 0 0 1 11.55-11.554 11.554 11.554 0 0 1 11.553 11.555 11.554 11.554 0 0 1-11.554 11.455zm6.336-8.663c-.347-.174-2.05-1.013-2.368-1.13-.318-.115-.55-.173-.78.174-.23.346-.897 1.128-1.098 1.36-.2.23-.404.26-.75.086-.347-.173-1.464-.54-2.79-1.724-1.03-1.03-1.725-2.305-1.927-2.652-.202-.347-.022-.535.152-.708.156-.155.347-.404.52-.606.174-.203.232-.347.347-.578.116-.23.058-.433-.028-.606-.087-.173-.78-1.88-1.07-2.574-.28-.675-.568-.583-.78-.594-.2-.01-.432-.012-.663-.012a1.27 1.27 0 0 0-.925.433c-.318.347-1.214 1.186-1.214 2.89s1.243 3.352 1.416 3.583c.174.23 2.44 3.73 5.91 5.23 2.835 1.226 3.468 1.13 4.103 1.07.636-.057 2.05-.838 2.34-1.648.29-.81.29-1.503.203-1.648-.087-.145-.318-.23-.665-.405z"/></svg>
+    </span>
+</a>
+
+<style>
+    .wa-float {
+        position: fixed;
+        right: 28px;
+        bottom: 28px;
+        z-index: 1500;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        text-decoration: none;
+    }
+    .wa-btn {
+        position: relative;
+        width: 60px; height: 60px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: #fff;
+        background: linear-gradient(145deg, #2EE07A, #1EB257);
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+        transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.3s ease;
+    }
+    /* Pulso suave para llamar la atención sin molestar */
+    .wa-btn::after {
+        content: '';
+        position: absolute; inset: 0; border-radius: 50%;
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+        animation: waPulse 2.8s ease-out infinite;
+        z-index: -1;
+    }
+    @keyframes waPulse {
+        0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+        70%  { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .wa-float:hover .wa-btn { transform: scale(1.08); box-shadow: 0 14px 36px rgba(37, 211, 102, 0.55); }
+
+    .wa-label {
+        font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600;
+        color: #FAF9F5;
+        padding: 0.55rem 0.95rem; border-radius: 999px;
+        background: rgba(16, 15, 28, 0.85);
+        border: 1px solid rgba(143, 116, 255, 0.4);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        opacity: 0; transform: translateX(8px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+    .wa-float:hover .wa-label { opacity: 1; transform: translateX(0); }
+
+    @media (max-width: 900px) {
+        .wa-float { right: 18px; bottom: 18px; }
+        .wa-btn { width: 54px; height: 54px; }
+        .wa-label { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .wa-btn::after { animation: none; }
+    }
+</style>

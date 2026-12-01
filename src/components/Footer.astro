@@ -5,7 +5,7 @@
  */
 ---
 
-<footer id="contacto" class="ug-footer">
+<footer class="ug-footer">
 
   <div class="ug-footer-inner">
 
@@ -73,6 +73,7 @@
         <li><a href="/#unanimidad">Visión</a></li>
         <li><a href="/#nosotros">Nosotros</a></li>
         <li><a href="/servicios">Servicios</a></li>
+        <li><a href="/servicios#cobros">Cobros Digitales <span class="ug-new-tag">Nuevo</span></a></li>
         <li><a href="/#contacto">Contacto</a></li>
       </ul>
     </div>
@@ -109,20 +110,38 @@
     --ug-footer-text:    #FAF9F5;
     --ug-footer-muted:   rgba(250, 249, 245, 0.55);
     --ug-footer-border:  rgba(250, 249, 245, 0.10);
-    --ug-footer-accent:  rgba(160, 140, 255, 0.9);
+    --ug-footer-accent:  #8F74FF;
     --ug-font-serif:     'Playfair Display', serif;
     --ug-font-sans:      'Inter', sans-serif;
   }
 
   /* ─── Contenedor base ─────────────────────────── */
   .ug-footer {
+    /* Capa propia: queda por encima del fondo líquido global (que es fijo) */
+    position: relative;
+    z-index: 2;
     background-color: var(--ug-footer-bg);
     color: var(--ug-footer-text);
     /* REDUCIDO AL MÁXIMO: 2rem arriba, 1rem abajo */
     padding: 2rem 2rem 1rem;
     width: 100%;
     box-sizing: border-box;
-    border-top: 1px solid var(--ug-footer-border);
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.6), rgba(61, 123, 255, 0.5), transparent) 1;
+  }
+
+  .ug-new-tag {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(110deg, #8F74FF, #3D7BFF);
+    vertical-align: middle;
   }
 
   /* ─── Zona de 3 columnas ─────────────────────── */

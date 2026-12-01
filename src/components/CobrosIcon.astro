@@ -1,0 +1,42 @@
+---
+/** Ícono del servicio "Cobros Digitales": terminal de pago + tarjeta + señal contactless. */
+export interface Props { size?: number; class?: string; }
+const { size = 96, class: className = '' } = Astro.props;
+const id = `cg${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg class={`cobros-icon ${className}`} width={size} height={size} viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cobros digitales">
+    <defs>
+        <linearGradient id={`${id}-a`} x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8F74FF" />
+            <stop offset="0.5" stop-color="#3D7BFF" />
+            <stop offset="1" stop-color="#C04DFF" />
+        </linearGradient>
+        <linearGradient id={`${id}-b`} x1="60" y1="20" x2="100" y2="80" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="1" stop-color="#CFC4FF" stop-opacity="0.85" />
+        </linearGradient>
+    </defs>
+    <rect x="2" y="2" width="116" height="116" rx="26" fill="#14122A" stroke={`url(#${id}-a)`} stroke-width="2" />
+    <!-- terminal -->
+    <rect x="26" y="34" width="44" height="64" rx="9" fill={`url(#${id}-a)`} />
+    <rect x="32" y="41" width="32" height="18" rx="3" fill="#0D0D12" opacity="0.85" />
+    <path d="M37 52 h10" stroke="#8F74FF" stroke-width="2.5" stroke-linecap="round" />
+    <g fill="#0D0D12" opacity="0.55">
+        <circle cx="37" cy="68" r="3" /><circle cx="48" cy="68" r="3" /><circle cx="59" cy="68" r="3" />
+        <circle cx="37" cy="78" r="3" /><circle cx="48" cy="78" r="3" /><circle cx="59" cy="78" r="3" />
+        <circle cx="37" cy="88" r="3" /><circle cx="48" cy="88" r="3" /><circle cx="59" cy="88" r="3" />
+    </g>
+    <!-- tarjeta -->
+    <g transform="rotate(-14 78 44)">
+        <rect x="56" y="30" width="44" height="28" rx="5" fill={`url(#${id}-b)`} />
+        <rect x="56" y="37" width="44" height="5" fill="#5B3BEB" opacity="0.8" />
+        <rect x="61" y="47" width="10" height="6" rx="1.5" fill="#C04DFF" opacity="0.7" />
+    </g>
+    <!-- señal contactless -->
+    <g stroke="#B9AAFF" stroke-width="2.5" stroke-linecap="round" fill="none">
+        <path d="M82 70 q6 6 0 12" opacity="0.9" />
+        <path d="M88 65 q11 11 0 22" opacity="0.6" />
+        <path d="M94 60 q16 16 0 32" opacity="0.35" />
+    </g>
+</svg>

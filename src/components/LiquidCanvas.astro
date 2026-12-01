@@ -1,0 +1,254 @@
+---
+/**
+ * LiquidCanvas.astro — Fondo líquido interactivo (WebGL).
+ * El fondo fluye solo y se deforma como líquido donde pasa el mouse.
+ * Se coloca dentro de una sección con position:relative; ocupa toda la sección.
+ *
+ * - intensity: 0–1, qué tan visible es el color (1 = hero, ~0.6 = secciones con texto).
+ * - Se pausa cuando la sección no está en pantalla (ahorra batería).
+ * - En celular (sin mouse) un "cursor fantasma" recorre la sección.
+ * - Si el navegador no soporta WebGL queda un degradado estático.
+ */
+export interface Props { intensity?: number; fixed?: boolean; }
+const { intensity = 1, fixed = false } = Astro.props;
+/*
+ * fixed = true → una sola capa fija detrás de TODA la página.
+ * Su intensidad se adapta a la sección que está a la mitad de la pantalla:
+ * cada sección declara data-liquid-level="0–1" (ej. hero 1, texto 0.3).
+ */
+---
+
+<div class:list={['liquid-wrap', { 'is-fixed': fixed }]} aria-hidden="true">
+    <canvas class="liquid-canvas" data-liquid data-intensity={intensity} data-fixed={fixed ? 'true' : 'false'}></canvas>
+</div>
+
+<script>
+    const VERT = `
+        attribute vec2 aPos;
+        void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+    `;
+
+    const FRAG = `
+        precision highp float;
+        uniform vec2  uRes;
+        uniform float uTime;
+        uniform vec2  uMouse;
+        uniform vec2  uVel;
+        uniform float uHover;
+        uniform float uIntensity;
+
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+        float noise(vec2 p) {
+            vec2 i = floor(p), f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+                       mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+        }
+        float fbm(vec2 p) {
+            float v = 0.0, a = 0.5;
+            for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 0.17; a *= 0.5; }
+            return v;
+        }
+
+        void main() {
+            vec2 uv = gl_FragCoord.xy / uRes;
+            float aspect = uRes.x / uRes.y;
+            vec2 p = vec2(uv.x * aspect, uv.y);
+            vec2 m = vec2(uMouse.x * aspect, uMouse.y);
+
+            // Influencia del cursor: empuja y arrastra el "líquido"
+            vec2  diff = p - m;
+            float d2   = dot(diff, diff);
+            float infl = exp(-d2 * 7.0) * uHover;
+            p -= diff * infl * 0.55;
+            p -= uVel * infl * 2.2;
+
+            float t = uTime * 0.055;
+            vec2 q = vec2(fbm(p * 1.7 + vec2(0.0, t)), fbm(p * 1.7 + vec2(5.2, 1.3) - t));
+            vec2 r = vec2(fbm(p * 1.7 + 3.2 * q + vec2(1.7, 9.2) + t * 1.4),
+                          fbm(p * 1.7 + 3.2 * q + vec2(8.3, 2.8) - t * 1.1));
+            float f = fbm(p * 1.7 + 3.0 * r);
+
+            vec3 base    = vec3(0.051, 0.051, 0.071);   // #0D0D12
+            vec3 violet  = vec3(0.486, 0.361, 1.000);   // #7C5CFF
+            vec3 blue    = vec3(0.239, 0.482, 1.000);   // #3D7BFF
+            vec3 magenta = vec3(0.753, 0.302, 1.000);   // #C04DFF
+
+            vec3 col = base;
+            col = mix(col, violet * 0.62, smoothstep(0.38, 0.95, f));
+            col = mix(col, blue * 0.55,   smoothstep(0.45, 1.05, length(q)) * 0.55);
+            col = mix(col, magenta * 0.5, smoothstep(0.55, 1.0, r.x) * 0.35);
+
+            // Brillo del borde líquido alrededor del cursor
+            float ring = smoothstep(0.08, 0.0, abs(sqrt(d2) - 0.16)) * uHover;
+            col += violet * infl * 0.30 + blue * ring * 0.08;
+
+            // Viñeta: los bordes se funden con el fondo de la página
+            float vig = smoothstep(1.15, 0.25, length(uv - 0.5) * 1.35);
+            col = mix(base, col, (0.30 + 0.70 * vig) * uIntensity);
+
+            gl_FragColor = vec4(col, 1.0);
+        }
+    `;
+
+    function initLiquid(canvas: HTMLCanvasElement) {
+        const fixed = canvas.dataset.fixed === 'true';
+        const host: HTMLElement = fixed
+            ? document.documentElement
+            : (canvas.closest<HTMLElement>('section, header') || canvas.parentElement!);
+        const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+        if (!gl) { canvas.classList.add('no-webgl'); return; }
+
+        const compile = (type: number, src: string) => {
+            const s = gl.createShader(type)!;
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return s;
+        };
+        const prog = gl.createProgram()!;
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.classList.add('no-webgl'); return; }
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const aPos = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(aPos);
+        gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+        const u = {
+            res: gl.getUniformLocation(prog, 'uRes'),
+            time: gl.getUniformLocation(prog, 'uTime'),
+            mouse: gl.getUniformLocation(prog, 'uMouse'),
+            vel: gl.getUniformLocation(prog, 'uVel'),
+            hover: gl.getUniformLocation(prog, 'uHover'),
+            intensity: gl.getUniformLocation(prog, 'uIntensity'),
+        };
+        const baseIntensity = parseFloat(canvas.dataset.intensity || '1');
+        let intensity = baseIntensity;
+        gl.uniform1f(u.intensity, intensity);
+
+        // Modo fijo: la intensidad sigue a la sección visible (transición suave)
+        const levelEls = fixed ? Array.from(document.querySelectorAll<HTMLElement>('[data-liquid-level]')) : [];
+        const targetIntensity = () => {
+            if (!levelEls.length) return baseIntensity;
+            const cy = window.innerHeight / 2;
+            for (const el of levelEls) {
+                const r = el.getBoundingClientRect();
+                if (r.top <= cy && r.bottom >= cy) return parseFloat(el.dataset.liquidLevel || '0.3') * baseIntensity;
+            }
+            return 0.25 * baseIntensity;
+        };
+
+        // Resolución reducida: el efecto es suave, no necesita pixeles completos
+        const SCALE = 0.5;
+        const resize = () => {
+            const w = Math.max(1, Math.round(canvas.clientWidth * SCALE));
+            const h = Math.max(1, Math.round(canvas.clientHeight * SCALE));
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w; canvas.height = h;
+                gl.viewport(0, 0, w, h);
+                gl.uniform2f(u.res, w, h);
+            }
+        };
+        resize();
+        new ResizeObserver(resize).observe(canvas);
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        // Posición objetivo del cursor (0–1) y posición suavizada
+        const target = { x: 0.5, y: 0.5 };
+        const pos = { x: 0.5, y: 0.5 };
+        const vel = { x: 0, y: 0 };
+        let hoverTarget = 0, hover = 0;
+
+        if (hasMouse) {
+            host.addEventListener('pointermove', (e: PointerEvent) => {
+                const rect = canvas.getBoundingClientRect();
+                target.x = (e.clientX - rect.left) / rect.width;
+                target.y = 1 - (e.clientY - rect.top) / rect.height;
+                hoverTarget = 1;
+            }, { passive: true });
+            host.addEventListener('pointerleave', () => { hoverTarget = 0; }, { passive: true });
+        }
+
+        let visible = false;
+        let raf = 0;
+        const start = performance.now();
+
+        const frame = (now: number) => {
+            const t = (now - start) / 1000;
+
+            if (!hasMouse) {
+                // Cursor fantasma para celulares / tablets
+                target.x = 0.5 + 0.32 * Math.sin(t * 0.35);
+                target.y = 0.5 + 0.25 * Math.sin(t * 0.52 + 1.3);
+                hoverTarget = 0.8;
+            }
+
+            const px = pos.x, py = pos.y;
+            pos.x += (target.x - pos.x) * 0.08;
+            pos.y += (target.y - pos.y) * 0.08;
+            vel.x += ((pos.x - px) - vel.x) * 0.15;
+            vel.y += ((pos.y - py) - vel.y) * 0.15;
+            hover += (hoverTarget - hover) * 0.05;
+
+            if (fixed) {
+                intensity += (targetIntensity() - intensity) * 0.04;
+                gl.uniform1f(u.intensity, intensity);
+            }
+
+            gl.uniform1f(u.time, t);
+            gl.uniform2f(u.mouse, pos.x, pos.y);
+            gl.uniform2f(u.vel, vel.x, vel.y);
+            gl.uniform1f(u.hover, hover);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+            if (visible && !reduceMotion) raf = requestAnimationFrame(frame);
+        };
+
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            cancelAnimationFrame(raf);
+            if (visible) raf = requestAnimationFrame(frame);
+        }, { threshold: 0 }).observe(canvas);
+
+        canvas.classList.add('is-ready');
+    }
+
+    document.querySelectorAll<HTMLCanvasElement>('canvas[data-liquid]').forEach(initLiquid);
+</script>
+
+<style>
+    .liquid-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse 60% 55% at 20% 30%, rgba(124, 92, 255, 0.28), transparent 70%),
+            radial-gradient(ellipse 55% 60% at 80% 75%, rgba(61, 123, 255, 0.20), transparent 70%),
+            #0D0D12;
+    }
+    /* Capa global: fija detrás de todo el contenido */
+    .liquid-wrap.is-fixed {
+        position: fixed;
+        z-index: 0;
+    }
+    .liquid-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+    }
+    .liquid-canvas.is-ready { opacity: 1; }
+    .liquid-canvas.no-webgl { display: none; }
+</style>

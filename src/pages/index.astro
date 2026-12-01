@@ -2,13 +2,13 @@
 // src/pages/index.astro
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { Image } from 'astro:assets';
-import imgDesarrollo from '../assets/icon-desarrollo.jpeg';
-import imgIa from '../assets/icon-ia.jpeg';
-import imgMarketing from '../assets/icon-marketing.jpeg';
-import imgAds from '../assets/icon-ads.jpeg';
-import imgBranding from '../assets/icon-branding.jpeg';
-import imgPaquetes from '../assets/icon-paquetes.jpeg';
+import LiquidCanvas from '../components/LiquidCanvas.astro';
+import Effects from '../components/Effects.astro';
+import SeoHead from '../components/SeoHead.astro';
+import ContactSection from '../components/ContactSection.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import CobrosIcon from '../components/CobrosIcon.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
 ---
 
 <html lang="es">
@@ -16,6 +16,11 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unanimous Growth | Crecemos Unanimes</title>
+    <SeoHead
+        title="Unanimous Growth | Crecemos Unánimes"
+        description="Agencia digital en Saltillo: páginas web, automatización con inteligencia artificial, marketing, publicidad digital, branding y cobros digitales para hacer crecer tu negocio."
+        path="/"
+    />
     <!-- Dark bg painted immediately so browser never flashes white -->
     <style>html{background-color:#0D0D12}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,24 +29,40 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
 </head>
 <body>
 
+    <!-- Degradado compartido para las estrellas decorativas -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="star-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#B9AAFF" />
+                <stop offset="0.5" stop-color="#7C5CFF" />
+                <stop offset="1" stop-color="#3D7BFF" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Fondo líquido global: una sola capa fija, su intensidad cambia por sección -->
+    <LiquidCanvas fixed intensity={1} />
+
     <Header initialTheme="dark" logoHref="/" />
 
-    <header id="inicio" class="fullscreen-section hero-section dark-section">
-        
+    <header id="inicio" class="fullscreen-section hero-section dark-section" data-liquid-level="1">
+
         <div class="mesh-background">
             <canvas id="tech-canvas"></canvas>
-            <div class="mesh-orb orb-1"></div>
-            <div class="mesh-orb orb-2"></div>
-            <div class="mesh-orb orb-3"></div>
         </div>
 
         <div class="hero-content gsap-hero relative-layer">
-            <h1>Crezcamos <span class="text-script">unánimes</span><br>estrategias para<br>expandir tu negocio.</h1>
+            <a href="/servicios#cobros" class="fx-chip hero-chip">
+                <span class="fx-chip-tag">Nuevo</span>
+                Cobros Digitales para tu negocio
+                <span class="fx-chip-arrow">→</span>
+            </a>
+            <h1>Crezcamos <span class="text-script fx-gradient-text">unánimes</span><br>estrategias para<br>expandir tu negocio.</h1>
             <p class="hero-subtitle">Soluciones digitales, para negocios,<br>en un mundo tecnológico.</p>
         </div>
-        
+
         <div class="hero-image gsap-hero relative-layer">
-            <div class="image-premium-wrapper">
+            <div class="image-premium-wrapper fx-tilt">
                 <img src="/graficca.jpg" alt="Estrategia digital y gráficas">
             </div>
         </div>
@@ -51,30 +72,30 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
         </a>
     </header>
 
-    <section id="unanimidad" class="fullscreen-section cream-section align-center">
-        <svg class="star desktop-only" style="top: 15%; left: 8%;" viewBox="0 0 100 100" width="45"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="#000"/></svg>
-        <svg class="star desktop-only" style="top: 25%; right: 12%; transform: rotate(15deg);" viewBox="0 0 100 100" width="35"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="#000"/></svg>
-        <svg class="star desktop-only" style="bottom: 25%; left: 5%; transform: rotate(-10deg);" viewBox="0 0 100 100" width="30"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="#000"/></svg>
+    <section id="unanimidad" class="fullscreen-section dark-section home-section align-center" data-liquid-level="0.5">
+        <svg class="star desktop-only" style="top: 15%; left: 8%;" viewBox="0 0 100 100" width="45"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="url(#star-grad)"/></svg>
+        <svg class="star desktop-only" style="top: 25%; right: 12%; transform: rotate(15deg);" viewBox="0 0 100 100" width="35"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="url(#star-grad)"/></svg>
+        <svg class="star desktop-only" style="bottom: 25%; left: 5%; transform: rotate(-10deg);" viewBox="0 0 100 100" width="30"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="url(#star-grad)"/></svg>
 
         <div class="content-wrapper text-center compact-layout">
             <div class="gsap-section">
-                <h2 class="heading-mixed">Crecemos contigo en <span class="text-script-large">unanimidad</span></h2>
+                <h2 class="heading-mixed">Crecemos contigo en <span class="text-script-large fx-gradient-text">unanimidad</span></h2>
                 <p class="subtitle-large">Creamos páginas web, automatizaciones y estrategias de marketing diseñadas para aumentar tus ventas y optimizar tus procesos.</p>
             </div>
             
             <div class="huge-logo gsap-section">
-                <img src="/logo-crema.jpg" alt="Unanimous Growth Logo Gigante">
+                <div class="logo-mask" role="img" aria-label="Unanimous Growth"></div>
             </div>
         </div>
 
-        <a href="#nosotros" class="scroll-down-btn dark-btn" aria-label="Bajar a Nosotros">
+        <a href="#nosotros" class="scroll-down-btn" aria-label="Bajar a Nosotros">
             <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </a>
     </section>
 
-    <section id="nosotros" class="fullscreen-section cream-section align-center">
-        <svg class="star desktop-only" style="top: 20%; left: 10%; transform: rotate(10deg);" viewBox="0 0 100 100" width="40"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="#000"/></svg>
-        <svg class="star desktop-only" style="bottom: 20%; right: 10%; transform: rotate(-15deg);" viewBox="0 0 100 100" width="55"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="#000"/></svg>
+    <section id="nosotros" class="fullscreen-section dark-section home-section align-center" data-liquid-level="0.3">
+        <svg class="star desktop-only" style="top: 20%; left: 10%; transform: rotate(10deg);" viewBox="0 0 100 100" width="40"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="url(#star-grad)"/></svg>
+        <svg class="star desktop-only" style="bottom: 20%; right: 10%; transform: rotate(-15deg);" viewBox="0 0 100 100" width="55"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="url(#star-grad)"/></svg>
 
         <div class="content-wrapper text-center gsap-section">
             <h2 class="title-serif-huge" style="margin-bottom: 2vh;">Sobre Nosotros</h2>
@@ -86,98 +107,116 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
             </p>
         </div>
 
-        <a href="#servicios" class="scroll-down-btn dark-btn" aria-label="Bajar a Servicios">
+        <a href="#servicios" class="scroll-down-btn" aria-label="Bajar a Servicios">
             <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </a>
     </section>
 
-    <section id="servicios" class="cream-section align-center" style="min-height: 100vh; padding-bottom: 80px;">
-        <svg class="star desktop-only" style="top: 10%; left: 8%;" viewBox="0 0 100 100" width="40"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="#000"/></svg>
+    <section id="servicios" class="dark-section home-section align-center" data-liquid-level="0.35" style="min-height: 100vh; padding-bottom: 80px;">
+        <svg class="star desktop-only" style="top: 10%; left: 8%;" viewBox="0 0 100 100" width="40"><path d="M50 0 C50 40 60 50 100 50 C60 50 50 60 50 100 C50 60 40 50 0 50 C40 50 50 40 50 0 Z" fill="url(#star-grad)"/></svg>
         
         <div class="content-wrapper text-center">
-            <h2 class="title-serif-huge gsap-section" style="margin-bottom: 4vh;">SERVICIOS</h2>
+            <div class="gsap-section" style="margin-bottom: 4vh;">
+                <span class="fx-eyebrow fx-scramble">Lo que hacemos</span>
+                <h2 class="title-serif-huge" style="margin-top: 1rem;">SERVICIOS</h2>
+            </div>
             
             <div class="services-grid" id="stagger-container">
 
                 <!-- Desarrollo Web -->
-                <div class="service-card gsap-stagger">
+                <div class="service-card fx-spotlight gsap-stagger">
                     <a href="/servicios#desarrollo" class="service-link">
                         <div class="icon-container">
-                            <Image src={imgDesarrollo} alt="Desarrollo Web" class="grid-icon-img" />
+                            <ServiceIcon name="web" size={96} />
                         </div>
                         <h3>Desarrollo web profesional</h3>
                     </a>
                 </div>
 
                 <!-- IA / Automatización -->
-                <div class="service-card gsap-stagger">
+                <div class="service-card fx-spotlight gsap-stagger">
                     <a href="/servicios#ia" class="service-link">
                         <div class="icon-container">
-                            <Image src={imgIa} alt="Inteligencia Artificial" class="grid-icon-img" />
+                            <ServiceIcon name="ia" size={96} />
                         </div>
                         <h3>Automatización e<br>Inteligencia Artificial</h3>
                     </a>
                 </div>
 
                 <!-- Marketing Digital -->
-                <div class="service-card gsap-stagger">
+                <div class="service-card fx-spotlight gsap-stagger">
                     <a href="/servicios#marketing" class="service-link">
                         <div class="icon-container">
-                            <Image src={imgMarketing} alt="Marketing Digital" class="grid-icon-img" />
+                            <ServiceIcon name="marketing" size={96} />
                         </div>
                         <h3>Marketing Digital Estratégico</h3>
                     </a>
                 </div>
 
                 <!-- Publicidad Digital (Ads) -->
-                <div class="service-card gsap-stagger">
+                <div class="service-card fx-spotlight gsap-stagger">
                     <a href="/servicios#ads" class="service-link">
                         <div class="icon-container">
-                            <Image src={imgAds} alt="Publicidad Digital" class="grid-icon-img" />
+                            <ServiceIcon name="ads" size={96} />
                         </div>
                         <h3>Publicidad Digital (Ads)</h3>
                     </a>
                 </div>
 
                 <!-- Branding -->
-                <div class="service-card gsap-stagger">
+                <div class="service-card fx-spotlight gsap-stagger">
                     <a href="/servicios#branding" class="service-link">
                         <div class="icon-container">
-                            <Image src={imgBranding} alt="Branding" class="grid-icon-img" />
+                            <ServiceIcon name="branding" size={96} />
                         </div>
                         <h3>Branding e Identidad de Marca</h3>
                     </a>
                 </div>
 
                 <!-- Paquetes Integrales -->
-                <div class="service-card gsap-stagger">
+                <div class="service-card fx-spotlight gsap-stagger">
                     <a href="/servicios#paquetes" class="service-link">
                         <div class="icon-container">
-                            <Image src={imgPaquetes} alt="Paquetes Integrales" class="grid-icon-img" />
+                            <ServiceIcon name="paquetes" size={96} />
                         </div>
                         <h3>Paquetes Integrales</h3>
+                    </a>
+                </div>
+
+                <!-- NUEVO: Cobros Digitales (tarjeta destacada, ancho completo) -->
+                <div class="service-card service-featured fx-spotlight gsap-stagger">
+                    <a href="/servicios#cobros" class="service-link featured-link">
+                        <div class="featured-icon">
+                            <CobrosIcon size={96} />
+                        </div>
+                        <div class="featured-text">
+                            <span class="featured-badge">Nuevo servicio</span>
+                            <h3>Cobros Digitales y Control de Caja</h3>
+                            <p>Pasa tu negocio del efectivo al dinero digital: terminal, cobros con QR o link y una app sencilla para registrar lo que entra y lo que sale.</p>
+                        </div>
+                        <span class="featured-arrow" aria-hidden="true">→</span>
                     </a>
                 </div>
 
             </div>
         </div>
 
-        <a href="#inicio" class="scroll-down-btn dark-btn" aria-label="Subir al inicio" style="position: relative; margin-top: 20px;">
+        <a href="#inicio" class="scroll-down-btn" aria-label="Subir al inicio" style="position: relative; margin-top: 20px;">
             <svg style="transform: rotate(180deg);" viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </a>
     </section>
 
+    <ContactSection />
     <Footer />
+    <Effects />
+    <WhatsAppFloat />
 
-    <a href="https://wa.me/528449102095?text=Hola,%20me%20interesa%20iniciar%20un%20proyecto." target="_blank" class="whatsapp-float">
-        <svg viewBox="0 0 32 32" width="34" height="34" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16.002 2.05A13.91 13.91 0 0 0 2.096 15.96c0 2.45.635 4.84 1.84 6.95L2 29.91l7.16-1.875a13.92 13.92 0 0 0 6.842 1.785h.005A13.912 13.912 0 0 0 29.912 15.96 13.913 13.913 0 0 0 16.002 2.05zm0 23.366a11.536 11.536 0 0 1-5.875-1.6l-.42-.25-4.364 1.144 1.164-4.25-.274-.436A11.532 11.532 0 0 1 4.453 15.96a11.554 11.554 0 0 1 11.55-11.554 11.554 11.554 0 0 1 11.553 11.555 11.554 11.554 0 0 1-11.554 11.455zm6.336-8.663c-.347-.174-2.05-1.013-2.368-1.13-.318-.115-.55-.173-.78.174-.23.346-.897 1.128-1.098 1.36-.2.23-.404.26-.75.086-.347-.173-1.464-.54-2.79-1.724-1.03-1.03-1.725-2.305-1.927-2.652-.202-.347-.022-.535.152-.708.156-.155.347-.404.52-.606.174-.203.232-.347.347-.578.116-.23.058-.433-.028-.606-.087-.173-.78-1.88-1.07-2.574-.28-.675-.568-.583-.78-.594-.2-.01-.432-.012-.663-.012a1.27 1.27 0 0 0-.925.433c-.318.347-1.214 1.186-1.214 2.89s1.243 3.352 1.416 3.583c.174.23 2.44 3.73 5.91 5.23 2.835 1.226 3.468 1.13 4.103 1.07.636-.057 2.05-.838 2.34-1.648.29-.81.29-1.503.203-1.648-.087-.145-.318-.23-.665-.405z"/></svg>
-    </a>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        // GSAP empaquetado dentro del sitio (antes venía de un CDN externo)
+        import { gsap } from 'gsap';
+        import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+        const initHome = () => {
             // ── Efecto Malla Canvas Tech (Hero) ──
             const canvas = document.getElementById('tech-canvas') as HTMLCanvasElement;
             if (canvas) {
@@ -187,7 +226,18 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
 
                 const PARTICLE_COUNT = Math.min(55, Math.floor(W / 20));
                 const MAX_DIST = 140;
+                const MOUSE_DIST = 190;
                 const particles: { x: number; y: number; vx: number; vy: number; r: number }[] = [];
+                const mouse = { x: -9999, y: -9999 };
+
+                // Las partículas se conectan con el cursor (red "neuronal")
+                const heroEl = document.getElementById('inicio');
+                heroEl?.addEventListener('pointermove', (e: PointerEvent) => {
+                    const rect = canvas.getBoundingClientRect();
+                    mouse.x = (e.clientX - rect.left) * (W / rect.width);
+                    mouse.y = (e.clientY - rect.top) * (H / rect.height);
+                }, { passive: true });
+                heroEl?.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
 
                 for (let i = 0; i < PARTICLE_COUNT; i++) {
                     particles.push({
@@ -198,20 +248,37 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
                     });
                 }
 
+                let heroVisible = true;
+                new IntersectionObserver(([en]) => {
+                    const was = heroVisible;
+                    heroVisible = en.isIntersecting;
+                    if (heroVisible && !was) requestAnimationFrame(draw);
+                }).observe(canvas);
+
                 function draw() {
                     ctx.clearRect(0, 0, W, H);
-                    // dots
                     for (const p of particles) {
+                        // Repulsión suave del cursor
+                        const mdx = p.x - mouse.x, mdy = p.y - mouse.y;
+                        const md = Math.sqrt(mdx * mdx + mdy * mdy);
+                        if (md < 90 && md > 0) { p.x += (mdx / md) * 1.2; p.y += (mdy / md) * 1.2; }
+
                         ctx.beginPath();
                         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                        ctx.fillStyle = 'rgba(160,140,255,0.55)';
+                        ctx.fillStyle = 'rgba(190,175,255,0.7)';
                         ctx.fill();
-                        // move
                         p.x += p.vx; p.y += p.vy;
                         if (p.x < 0 || p.x > W) p.vx *= -1;
                         if (p.y < 0 || p.y > H) p.vy *= -1;
+
+                        if (md < MOUSE_DIST) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.strokeStyle = `rgba(143,116,255,${0.45 * (1 - md / MOUSE_DIST)})`;
+                            ctx.stroke();
+                        }
                     }
-                    // lines
                     for (let i = 0; i < PARTICLE_COUNT; i++) {
                         for (let j = i + 1; j < PARTICLE_COUNT; j++) {
                             const dx = particles[i].x - particles[j].x;
@@ -221,12 +288,12 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
                                 ctx.beginPath();
                                 ctx.moveTo(particles[i].x, particles[i].y);
                                 ctx.lineTo(particles[j].x, particles[j].y);
-                                ctx.strokeStyle = `rgba(160,140,255,${0.2 * (1 - dist / MAX_DIST)})`;
+                                ctx.strokeStyle = `rgba(170,150,255,${0.2 * (1 - dist / MAX_DIST)})`;
                                 ctx.stroke();
                             }
                         }
                     }
-                    requestAnimationFrame(draw);
+                    if (heroVisible) requestAnimationFrame(draw);
                 }
                 draw();
 
@@ -274,7 +341,10 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
                     clearProps: "transform"
                 }
             );
-        });
+        };
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHome);
+        else initHome();
     </script>
 </body>
 </html>
@@ -311,26 +381,49 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
     .mesh-background {
         position: absolute; top: 0; left: 0; width: 100%; height: 100%;
         z-index: 0; overflow: hidden;
-        background-color: #0D0D12;
+        background-color: transparent; /* el fondo líquido global se ve detrás */
+        pointer-events: none;
     }
-    #tech-canvas { display: block; width: 100%; height: 100%; }
-    .mesh-orb {
-        position: absolute; border-radius: 50%; filter: blur(70px);
-        mix-blend-mode: screen; z-index: -1; animation: floatOrb 15s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 300px; height: 300px; background: rgba(80, 50, 200, 0.4); top: -100px; left: -100px; animation-duration: 18s; }
-    .orb-2 { width: 400px; height: 400px; background: rgba(30, 100, 255, 0.25); bottom: -150px; right: -100px; animation-duration: 22s; animation-direction: alternate-reverse; }
-    .orb-3 { width: 250px; height: 250px; background: rgba(140, 80, 255, 0.3); top: 30%; left: 50%; transform: translateX(-50%); animation-duration: 25s; }
+    #tech-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
-    @keyframes floatOrb {
-        0%   { transform: translate(0, 0) scale(1); }
-        50%  { transform: translate(30px, -40px) scale(1.1); }
-        100% { transform: translate(-20px, 20px) scale(0.9); }
+    /* Chip "Nuevo" del hero */
+    .hero-chip { margin-bottom: 2.2rem; }
+
+    /* Imagen del hero: marco de vidrio con borde degradado */
+    .image-premium-wrapper.fx-tilt {
+        transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+        transform-style: preserve-3d;
+    }
+    .image-premium-wrapper img {
+        border: 1px solid rgba(143, 116, 255, 0.35);
+    }
+    .image-premium-wrapper::before {
+        content: ''; position: absolute; inset: 8% 10%;
+        background: radial-gradient(closest-side, rgba(124, 92, 255, 0.55), transparent);
+        filter: blur(40px); z-index: -1;
     }
 
     #inicio {
-        background-color: #0D0D12;
+        background-color: transparent;
     }
+
+    /* Secciones oscuras de Inicio: transparentes sobre el fondo líquido + retícula sutil */
+    .home-section {
+        color: var(--color-cream);
+        background-image:
+            linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        background-size: 48px 48px, 48px 48px;
+    }
+    .home-section::before {
+        content: '';
+        position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+        width: min(1100px, 90%); height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(143, 116, 255, 0.35), transparent);
+    }
+    .home-section .body-large strong { color: #fff; }
+    .home-section .subtitle-large,
+    .home-section .body-large { color: rgba(250, 249, 245, 0.86); }
     
     .hero-section { 
         display: flex; 
@@ -353,10 +446,24 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
     .cream-section { background-color: var(--color-cream); color: var(--color-black); }
     .compact-layout { display: flex; flex-direction: column; gap: 4vh; }
     .heading-mixed { font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 600; margin-bottom: 1vh; }
-    .text-script-large { font-family: var(--font-script); font-size: 1.6em; font-weight: 400; margin-left: 10px;}
+    .text-script-large { font-family: var(--font-script); font-size: 1.6em; font-weight: 400; margin-left: 10px; }
     .subtitle-large { font-family: var(--font-serif); font-size: clamp(1.2rem, 1.5vw, 1.4rem); line-height: 1.5; max-width: 900px; margin: 0 auto; font-weight: 400; }
     .huge-logo { width: 100%; display: flex; justify-content: center; }
-    .huge-logo img { width: 100%; max-width: 650px; max-height: 35vh; margin-top: 0; object-fit: contain; mix-blend-mode: multiply; }
+    /* Logo como máscara de luminancia: lo blanco del JPG se ve, lo negro desaparece.
+       Recortado al área del logotipo (x 245–1050, y 530–835 de 1280×1280). */
+    .logo-mask {
+        width: min(560px, 80vw);
+        aspect-ratio: 805 / 305;
+        background: linear-gradient(110deg, #FAF9F5 0%, #FAF9F5 55%, #CFC4FF 80%, #8F74FF 100%);
+        -webkit-mask: url('/logg2.jpg') no-repeat;
+        mask: url('/logg2.jpg') no-repeat;
+        -webkit-mask-size: 159% auto;
+        mask-size: 159% auto;
+        -webkit-mask-position: 51.6% 54.4%;
+        mask-position: 51.6% 54.4%;
+        mask-mode: luminance;
+        filter: drop-shadow(0 0 24px rgba(124, 92, 255, 0.45));
+    }
     .title-serif-huge { font-size: clamp(2.5rem, 4vw, 3.5rem); }
     .body-large { font-family: var(--font-serif); font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.6; max-width: 900px; margin: 0 auto; font-weight: 400; }
     .body-large strong { font-weight: 700; }
@@ -374,23 +481,67 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
         transition: box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
         border-radius: 16px;
         padding: 1.5rem 1rem;
+        /* Tarjeta de vidrio oscuro */
+        background-color: rgba(20, 18, 36, 0.45);
+        border: 1px solid rgba(250, 249, 245, 0.08);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
     .service-card:hover {
         transform: translateY(-8px) translateZ(0);
-        box-shadow: 0 12px 40px rgba(90, 60, 200, 0.25), 0 4px 16px rgba(0,0,0,0.12);
+        box-shadow: 0 14px 44px rgba(124, 92, 255, 0.28), 0 4px 16px rgba(0,0,0,0.25);
+        background-color: rgba(30, 26, 56, 0.6);
     }
+
+    /* Tarjeta destacada: nuevo servicio (ocupa todo el ancho) */
+    .service-featured {
+        grid-column: 1 / -1;
+        padding: 1.8rem 2.2rem;
+        background:
+            radial-gradient(ellipse 60% 120% at 0% 50%, rgba(124, 92, 255, 0.35), transparent 70%),
+            radial-gradient(ellipse 50% 120% at 100% 50%, rgba(61, 123, 255, 0.25), transparent 70%),
+            #0F0E1A;
+        color: #FAF9F5;
+        border: 1px solid rgba(143, 116, 255, 0.35);
+        box-shadow: 0 20px 50px rgba(60, 30, 180, 0.18);
+        overflow: hidden;
+    }
+    .service-featured:hover { background-color: #0F0E1A; }
+    .service-link.featured-link { flex-direction: row; gap: 2rem; text-align: left; align-items: center; }
+    .featured-icon { flex-shrink: 0; }
+    .featured-text { flex: 1; }
+    .featured-text h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); margin: 0.5rem 0; }
+    .featured-link:hover h3 { color: #FAF9F5; }
+    .featured-text p { margin: 0; font-size: 1rem; line-height: 1.55; opacity: 0.8; }
+    .featured-badge {
+        display: inline-block; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600;
+        letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 0.3rem 0.75rem; border-radius: 999px;
+        background: var(--ug-grad); color: #fff;
+    }
+    .featured-arrow {
+        font-size: 1.8rem; width: 56px; height: 56px; flex-shrink: 0;
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; border: 1px solid rgba(250, 249, 245, 0.25);
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    .service-featured:hover .featured-arrow { transform: translateX(6px); background-color: rgba(124, 92, 255, 0.35); }
     .service-link { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; text-decoration: none; color: inherit; }
     .icon-container { margin-bottom: 1vh; display:flex; justify-content:center; align-items:center; }
     .grid-icon { width: 90px; height: 90px; display: block; color: inherit; flex-shrink: 0; }
     .service-link h3 { font-family: var(--font-serif); font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 600; line-height: 1.4; transition: color 0.3s ease; }
-    .service-link:hover h3 { color: #555; }
-    /* Imágenes de servicio en lugar de SVG */
-    .grid-icon-img {
-        width: 90px;
-        height: 90px;
-        object-fit: cover;
-        border-radius: 12px;
-        display: block;
+    .service-link:hover h3 { color: #CFC4FF; }
+    /* Íconos SVG propios (ServiceIcon): traen su baldosa con borde degradado.
+       Aquí solo agregamos sombra y una reacción sutil al pasar el mouse. */
+    .icon-container {
+        width: 96px; height: 96px; border-radius: 26px;
+        margin: 0 auto 1.2vh;
+        box-shadow: 0 12px 30px rgba(40, 20, 140, 0.35);
+        transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .icon-container :global(svg) { display: block; }
+    .service-card:hover .icon-container {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 16px 40px rgba(124, 92, 255, 0.45), 0 0 0 1px rgba(143, 116, 255, 0.35);
     }
 
     /* FOOTER — estilos movidos a Footer.astro */
@@ -435,6 +586,15 @@ import imgPaquetes from '../assets/icon-paquetes.jpeg';
 
         /* Services: single column */
         .services-grid { grid-template-columns: 1fr; gap: 2rem; max-width: 480px; }
+        .service-link.featured-link { flex-direction: column; text-align: center; gap: 1rem; }
+        .featured-arrow { display: none; }
+        .service-featured { padding: 1.8rem 1.4rem; }
+    }
+
+    /* ── iPad vertical / tablets chicas (601–900px): 2 columnas en vez de 1 ── */
+    @media (min-width: 601px) and (max-width: 900px) {
+        .services-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; max-width: 680px; }
+        .service-featured { padding: 1.8rem 2rem; }
 
         /* Text sections */
         .content-wrapper { padding: 0 1.5rem; }

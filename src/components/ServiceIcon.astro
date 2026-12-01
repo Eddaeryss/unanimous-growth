@@ -1,0 +1,117 @@
+---
+/**
+ * ServiceIcon.astro — Íconos de servicios con el mismo lenguaje visual que CobrosIcon:
+ * baldosa oscura con borde degradado, objeto principal con degradado violeta→azul→magenta,
+ * piezas secundarias claras y acentos en lila.
+ */
+export interface Props {
+    name: 'web' | 'ia' | 'marketing' | 'ads' | 'branding' | 'paquetes';
+    size?: number;
+    class?: string;
+}
+const { name, size = 96, class: className = '' } = Astro.props;
+const id = `si${Math.random().toString(36).slice(2, 8)}`;
+const A = `url(#${id}-a)`;   // degradado principal
+const B = `url(#${id}-b)`;   // claro (blanco → lila)
+const labels: Record<Props['name'], string> = {
+    web: 'Desarrollo web', ia: 'Inteligencia artificial', marketing: 'Marketing digital',
+    ads: 'Publicidad digital', branding: 'Branding', paquetes: 'Paquetes integrales',
+};
+---
+
+<svg class={`service-icon ${className}`} width={size} height={size} viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={labels[name]}>
+    <defs>
+        <linearGradient id={`${id}-a`} x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8F74FF" />
+            <stop offset="0.5" stop-color="#3D7BFF" />
+            <stop offset="1" stop-color="#C04DFF" />
+        </linearGradient>
+        <linearGradient id={`${id}-b`} x1="30" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="1" stop-color="#CFC4FF" stop-opacity="0.85" />
+        </linearGradient>
+    </defs>
+
+    <!-- Baldosa común -->
+    <rect x="2" y="2" width="116" height="116" rx="26" fill="#14122A" stroke={A} stroke-width="2" />
+
+    {name === 'web' && (
+        <g>
+            <rect x="20" y="28" width="80" height="60" rx="9" fill={A} />
+            <rect x="26" y="42" width="68" height="40" rx="4" fill="#0D0D12" opacity="0.88" />
+            <circle cx="29" cy="35" r="2.5" fill="#FAF9F5" opacity="0.9" />
+            <circle cx="37" cy="35" r="2.5" fill="#FAF9F5" opacity="0.6" />
+            <circle cx="45" cy="35" r="2.5" fill="#FAF9F5" opacity="0.35" />
+            <path d="M50 54 l-8 8 l8 8" stroke="#B9AAFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M70 54 l8 8 l-8 8" stroke="#B9AAFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M63 51 l-6 22" stroke={B} stroke-width="3.5" stroke-linecap="round" />
+            <rect x="46" y="88" width="28" height="6" rx="2" fill={A} opacity="0.7" />
+            <rect x="38" y="94" width="44" height="5" rx="2.5" fill={B} />
+        </g>
+    )}
+
+    {name === 'ia' && (
+        <g>
+            <g stroke="#B9AAFF" stroke-width="3" stroke-linecap="round" opacity="0.8">
+                <path d="M45 24v8M60 24v8M75 24v8" />
+                <path d="M45 88v8M60 88v8M75 88v8" />
+                <path d="M24 45h8M24 60h8M24 75h8" />
+                <path d="M88 45h8M88 60h8M88 75h8" />
+            </g>
+            <rect x="32" y="32" width="56" height="56" rx="12" fill={A} />
+            <rect x="39" y="39" width="42" height="42" rx="8" fill="#0D0D12" opacity="0.85" />
+            <path d="M60 45 C61 55 65 59 75 60 C65 61 61 65 60 75 C59 65 55 61 45 60 C55 59 59 55 60 45 Z" fill={B} />
+            <circle cx="73" cy="47" r="2.5" fill="#C04DFF" />
+        </g>
+    )}
+
+    {name === 'marketing' && (
+        <g>
+            <path d="M28 52 L66 34 V82 L28 66 Z" fill={A} />
+            <rect x="20" y="50" width="12" height="18" rx="4" fill={B} />
+            <path d="M34 67 L40 88 H50 L46 70" fill={B} opacity="0.9" />
+            <g stroke="#B9AAFF" stroke-width="3" stroke-linecap="round" fill="none">
+                <path d="M74 50 q6 8 0 16" opacity="0.9" />
+                <path d="M81 44 q11 14 0 28" opacity="0.55" />
+            </g>
+            <path d="M74 92 L84 82 L90 87 L100 76" stroke={A} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M93 75 H101 V83" stroke={A} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+    )}
+
+    {name === 'ads' && (
+        <g>
+            <circle cx="56" cy="64" r="34" fill={A} />
+            <circle cx="56" cy="64" r="25" fill="#0D0D12" opacity="0.85" />
+            <circle cx="56" cy="64" r="16" fill={A} opacity="0.9" />
+            <circle cx="56" cy="64" r="7" fill={B} />
+            <path d="M58 62 L92 28" stroke={B} stroke-width="4" stroke-linecap="round" />
+            <path d="M86 24 L96 24 L96 34" stroke={B} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M84 30 L92 22 M90 36 L98 28" stroke="#C04DFF" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+        </g>
+    )}
+
+    {name === 'branding' && (
+        <g>
+            <path d="M60 20 L84 52 L66 92 H54 L36 52 Z" fill={A} />
+            <path d="M60 32 V64" stroke="#0D0D12" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+            <circle cx="60" cy="68" r="6" fill="#0D0D12" opacity="0.85" />
+            <circle cx="60" cy="68" r="2.5" fill={B} />
+            <rect x="50" y="92" width="20" height="8" rx="3" fill={B} />
+            <circle cx="28" cy="88" r="6" fill="#8F74FF" />
+            <circle cx="92" cy="88" r="6" fill="#3D7BFF" />
+            <circle cx="92" cy="30" r="4.5" fill="#C04DFF" opacity="0.85" />
+            <circle cx="28" cy="30" r="4.5" fill="#FAF9F5" opacity="0.7" />
+        </g>
+    )}
+
+    {name === 'paquetes' && (
+        <g>
+            <path d="M60 24 L94 42 L60 60 L26 42 Z" fill={B} />
+            <path d="M26 42 L60 60 V98 L26 80 Z" fill={A} />
+            <path d="M94 42 L60 60 V98 L94 80 Z" fill={A} opacity="0.65" />
+            <path d="M43 33 L77 51 V62" stroke="#5B3BEB" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" />
+            <path d="M92 14 C92.6 19 94 20.4 99 21 C94 21.6 92.6 23 92 28 C91.4 23 90 21.6 85 21 C90 20.4 91.4 19 92 14 Z" fill="#B9AAFF" />
+        </g>
+    )}
+</svg>
