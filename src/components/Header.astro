@@ -1,4 +1,6 @@
 ---
+import LogoPlanet from './LogoPlanet.astro';
+
 /**
  * Header.astro — Smart Dynamic Header for Unanimous Growth
  */
@@ -30,11 +32,7 @@ const themeAttr = initialTheme;
 <nav id="navbar" class="ug-navbar" data-initial-theme={themeAttr}>
     <div class="ug-logo-wrap">
         <a href={logoHref} class="ug-logo-link" aria-label="Unanimous Growth — Inicio">
-            
-            <div class="ug-logo ug-logo-dark-bg" style="background-image: url('/logg2.jpg'); background-size: contain; background-repeat: no-repeat; background-position: left center;"></div>
-            
-            <div class="ug-logo ug-logo-light-bg" style="background-image: url('/logo-crema.jpg'); background-size: contain; background-repeat: no-repeat; background-position: left center;"></div>
-            
+            <LogoPlanet />
         </a>
     </div>
 
@@ -206,14 +204,10 @@ const themeAttr = initialTheme;
     }
 
     .ug-navbar.theme-dark { color: var(--ug-cream); }
-    .ug-navbar.theme-dark .ug-logo-dark-bg  { opacity: 1; }
-    .ug-navbar.theme-dark .ug-logo-light-bg { opacity: 0; }
     .ug-navbar.theme-dark .ug-nav-item      { color: var(--ug-cream);                }
     .ug-navbar.theme-dark .ug-bar           { background-color: var(--ug-cream);     }
 
     .ug-navbar.theme-light { color: var(--ug-black); }
-    .ug-navbar.theme-light .ug-logo-dark-bg  { opacity: 0; }
-    .ug-navbar.theme-light .ug-logo-light-bg { opacity: 1; }
     .ug-navbar.theme-light .ug-nav-item      { color: var(--ug-black);                  }
     .ug-navbar.theme-light .ug-bar           { background-color: var(--ug-black);       }
 
@@ -225,8 +219,6 @@ const themeAttr = initialTheme;
                     0 8px 32px rgba(0,0,0,0.45);
         color: var(--ug-cream);
     }
-    .ug-navbar.ug-scrolled:not(.ug-over-light) .ug-logo-dark-bg  { opacity: 1; }
-    .ug-navbar.ug-scrolled:not(.ug-over-light) .ug-logo-light-bg { opacity: 0; }
     .ug-navbar.ug-scrolled:not(.ug-over-light) .ug-nav-item      { color: var(--ug-cream);             }
     .ug-navbar.ug-scrolled:not(.ug-over-light) .ug-bar           { background-color: var(--ug-cream);  }
 
@@ -238,15 +230,13 @@ const themeAttr = initialTheme;
                     0 8px 28px rgba(0,0,0,0.10);
         color: var(--ug-black);
     }
-    .ug-navbar.ug-scrolled.ug-over-light .ug-logo-dark-bg  { opacity: 0; }
-    .ug-navbar.ug-scrolled.ug-over-light .ug-logo-light-bg { opacity: 1; }
     .ug-navbar.ug-scrolled.ug-over-light .ug-nav-item      { color: var(--ug-black);                 }
     .ug-navbar.ug-scrolled.ug-over-light .ug-bar           { background-color: var(--ug-black);       }
 
     .ug-logo-wrap {
         position: relative;
-        height: 50px;
-        width: 180px;
+        height: 72px;
+        width: 160px;
         z-index: 1002;
         flex-shrink: 0;
     }
@@ -259,23 +249,15 @@ const themeAttr = initialTheme;
         outline: none;
         user-select: none;
         -webkit-user-select: none;
+        cursor: grab;
+        touch-action: pan-y; /* deja hacer scroll; el gesto horizontal gira el logo */
     }
-    .ug-logo-link:focus,
-    .ug-logo-link:active { outline: none; }
-    
-    .ug-logo {
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%;
-        height: 100%;
-        transition: opacity var(--ug-transition);
-        pointer-events: none; 
-        user-select: none;
-        -webkit-user-select: none;
+    .ug-logo-link.is-dragging { cursor: grabbing; }
+    .ug-logo-link:focus-visible {
+        outline: 2px solid #7C5CFF;
+        outline-offset: 4px;
+        border-radius: 12px;
     }
-
-    .ug-logo-dark-bg  { opacity: 1; }
-    .ug-logo-light-bg { opacity: 0; }
 
     .ug-nav-links {
         list-style: none;
