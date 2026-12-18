@@ -16,6 +16,7 @@
 
     // Medidas en px CSS
     const W = 196, H = 168;
+    const SIZE = 1.22;           // tamaño final del logo (igual que el CSS de abajo)
     const RING = 73;             // radio del anillo
     const SPHERE = 27;           // radio de la esfera (sin el halo)
     const SPHERE_IMG = 350 / 295; // la imagen incluye el halo
@@ -89,7 +90,7 @@
         }
 
         function resize() {
-            scale = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+            scale = SIZE * Math.min(3, Math.max(2, window.devicePixelRatio || 1));
             canvas.width = Math.round(W * scale);
             canvas.height = Math.round(H * scale);
             strips = { dark: buildStrip(false), light: buildStrip(true) };
@@ -295,7 +296,7 @@
         document.addEventListener('visibilitychange', wake);
         reduced.addEventListener('change', wake);
         window.addEventListener('resize', () => {
-            const s = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+            const s = SIZE * Math.min(3, Math.max(2, window.devicePixelRatio || 1));
             if (s !== scale) { resize(); wake(); }
         });
 
@@ -313,8 +314,8 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 196px;
-        height: 168px;
+        width: 239px;  /* 196 × 1.22 */
+        height: 205px; /* 168 × 1.22 */
         transform: translate(-50%, -50%);
         opacity: 0;
         transition: opacity 0.5s ease;

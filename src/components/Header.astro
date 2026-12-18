@@ -235,11 +235,16 @@ const themeAttr = initialTheme;
 
     .ug-logo-wrap {
         position: relative;
-        height: 72px;
-        width: 160px;
+        height: 84px;
+        width: 194px;
         z-index: 1002;
         flex-shrink: 0;
+        /* Aire respecto al borde superior; al hacer scroll sube para caber en la barra */
+        transform: translateY(26px);
+        transform-origin: left center;
+        transition: transform var(--ug-transition);
     }
+    .ug-navbar.ug-scrolled .ug-logo-wrap { transform: translateY(3px) scale(0.8); }
     .ug-logo-link {
         display: block;
         width: 100%;
@@ -300,6 +305,7 @@ const themeAttr = initialTheme;
 
     @media (max-width: 900px) {
         .ug-navbar { padding: 0 1.5rem; }
+        .ug-logo-wrap { transform: translateY(13px) scale(0.92); }
         .ug-menu-toggle { display: flex; }
 
         .ug-nav-links {
