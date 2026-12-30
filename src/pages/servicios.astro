@@ -227,7 +227,7 @@ const arrow = '<svg viewBox="0 0 24 24" width="36" height="36" stroke="currentCo
                 <div class="packages-grid" id="pkg-grid">
 
                     <!-- NUEVO PAQUETE: Salto Digital -->
-                    <div class="package-card new-card pkg-animate fx-spotlight fx-tilt" style="transition-delay: 0s;">
+                    <div class="package-card new-card pkg-animate fx-spotlight fx-tilt">
                         <div class="badge badge-new">Nuevo</div>
                         <h3>Salto Digital</h3>
                         <div class="price-tag">Instalación $4,500 <span>MXN</span></div>
@@ -243,7 +243,7 @@ const arrow = '<svg viewBox="0 0 24 24" width="36" height="36" stroke="currentCo
                         <a href="https://wa.me/528441406208?text=Hola,%20me%20interesa%20el%20Paquete%20Salto%20Digital." target="_blank" rel="noopener noreferrer" class="btn-primary btn-new fx-magnetic mt-4">Cotizar Paquete</a>
                     </div>
 
-                    <div class="package-card highlighted fx-spotlight fx-tilt pkg-animate" style="transition-delay: 0.1s;">
+                    <div class="package-card highlighted fx-spotlight fx-tilt pkg-animate">
                         <div class="badge badge-star">Servicio Estrella</div>
                         <h3>Piloto Automático</h3>
                         <div class="price-tag">Instalación $4,900 <span>MXN</span></div>
@@ -257,7 +257,7 @@ const arrow = '<svg viewBox="0 0 24 24" width="36" height="36" stroke="currentCo
                         <a href="https://wa.me/528441406208?text=Hola,%20me%20interesa%20el%20Paquete%20Piloto%20Autom%C3%A1tico." target="_blank" rel="noopener noreferrer" class="btn-primary fx-magnetic mt-4">Cotizar Paquete</a>
                     </div>
 
-                    <div class="package-card fx-spotlight fx-tilt pkg-animate diamond-card" style="transition-delay: 0.3s;">
+                    <div class="package-card fx-spotlight fx-tilt pkg-animate diamond-card">
                         <div class="badge badge-diamond">Diamond 💎</div>
                         <h3 style="color: #fff;">Unanimous Enterprise</h3>
                         <div class="price-tag">$25,000 – $35,000 <span>MXN</span></div>
@@ -272,7 +272,7 @@ const arrow = '<svg viewBox="0 0 24 24" width="36" height="36" stroke="currentCo
                         <a href="https://wa.me/528441406208?text=Hola,%20me%20interesa%20el%20Paquete%20Unanimous%20Enterprise%20(Diamond)." target="_blank" rel="noopener noreferrer" class="btn-primary btn-diamond fx-magnetic mt-4">Cotizar Paquete</a>
                     </div>
 
-                    <div class="package-card fx-spotlight fx-tilt pkg-animate" style="transition-delay: 0.5s;">
+                    <div class="package-card fx-spotlight fx-tilt pkg-animate">
                         <div class="badge badge-normal">Gold</div>
                         <h3>The Growth</h3>
                         <div class="price-tag">$7,500 – $11,500 <span>MXN / mes</span></div>
@@ -287,7 +287,7 @@ const arrow = '<svg viewBox="0 0 24 24" width="36" height="36" stroke="currentCo
                         <a href="https://wa.me/528441406208?text=Hola,%20me%20interesa%20el%20Paquete%20The%20Growth." target="_blank" rel="noopener noreferrer" class="btn-primary fx-magnetic mt-4">Cotizar Paquete</a>
                     </div>
 
-                    <div class="package-card fx-spotlight fx-tilt pkg-animate" style="transition-delay: 0.7s;">
+                    <div class="package-card fx-spotlight fx-tilt pkg-animate">
                         <div class="badge badge-normal">Servicio Basico</div>
                         <h3>Paquete Presencia</h3>
                         <div class="price-tag">$2,500 – $3,500 <span>MXN</span></div>
@@ -302,7 +302,7 @@ const arrow = '<svg viewBox="0 0 24 24" width="36" height="36" stroke="currentCo
                         <a href="https://wa.me/528441406208?text=Hola,%20me%20interesa%20el%20Paquete%20Presencia." target="_blank" rel="noopener noreferrer" class="btn-primary fx-magnetic mt-4">Cotizar Paquete</a>
                     </div>
 
-                    <div class="package-card fx-spotlight fx-tilt pkg-animate" style="transition-delay: 0.9s;">
+                    <div class="package-card fx-spotlight fx-tilt pkg-animate">
                         <div class="badge badge-normal">A Tu Medida</div>
                         <h3>Ecosistema Personalizado</h3>
                         <div class="price-tag">Cotización a medida</div>
@@ -711,7 +711,8 @@ const arrow = '<svg viewBox="0 0 24 24" width="36" height="36" stroke="currentCo
         align-items: center;
         position: relative;
         /* NO overflow:hidden — badge is position:absolute top:-15px and would get clipped */
-        transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+        transition: opacity 0.65s ease-out,
+                    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
                     background-color 0.35s ease,
                     border-color 0.35s ease;
         flex-shrink: 0;
